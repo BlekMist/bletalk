@@ -182,7 +182,7 @@ nav button.act{background:var(--bg2);color:var(--tx)}
 @media (max-width:760px){
 .hero{grid-template-columns:1fr;min-height:0}.phone{margin:0 auto}
 }
-@media (max-width:1240px){
+@media (max-width:1320px){
 #menu{display:block}
 nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 16px}
 nav.open{display:flex}nav button{text-align:left}
@@ -280,7 +280,7 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 .chip{background:rgba(255,255,255,.14);border:1px solid var(--gb)}
 .gframe{border-radius:20px}footer{border-top:1px solid var(--gb)}
 .code{background:var(--g2);border:1px solid var(--gb)}
-@media (max-width:1240px){nav{background:linear-gradient(135deg,var(--g1),var(--g2)),color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--gb);border-radius:24px;margin-top:8px;box-shadow:0 20px 50px -20px var(--gs)}}
+@media (max-width:1320px){nav{background:linear-gradient(135deg,var(--g1),var(--g2)),color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--gb);border-radius:24px;margin-top:8px;box-shadow:0 20px 50px -20px var(--gs)}}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:26px}
 .fcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:34px;min-height:280px}
 .fcard::after{content:'';position:absolute;width:240px;height:240px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.55;filter:blur(10px);pointer-events:none}
@@ -290,6 +290,11 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 :root{--mut:#463e72}
 @media (prefers-color-scheme:dark){:root:not([data-theme='light']){--mut:#d6d0f2}}
 :root[data-theme='dark']{--mut:#d6d0f2}
+a.card{color:inherit;text-decoration:none;display:block}
+.lcard{padding:26px}
+.lcard::after{content:'↗';position:absolute;top:18px;right:22px;color:var(--mut);font-size:1.1rem;transition:transform .2s}
+.lcard:hover::after{transform:translate(3px,-3px);color:var(--tx)}
+.lcard small{display:block;margin-top:12px;color:var(--mut);font-size:.8rem;opacity:.85}
 </style>
 </head>
 <body>
@@ -302,6 +307,7 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 <button data-go="download">Скачать мессенджер</button>
 <button data-go="new">Новинки</button>
 <button data-go="guide">Инструкция</button>
+<button data-go="community">Сообщество</button>
 <button data-go="donate">Поддержать</button>
 <div class="more"><button id="morebtn" aria-expanded="false">Ещё ▾</button><div class="menu2">
 <button data-go="beta">Бета-тест</button>
@@ -328,7 +334,7 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 <div class="btns">
 <button class="btn pri" data-go="download">Скачать мессенджер</button>
 <a class="btn" href="https://baseblemessenger.web.app/" target="_blank" rel="noopener">Открыть Web-версию</a>
-<a class="btn" href="https://t.me/BleMessenger" target="_blank" rel="noopener">Наш Telegram-канал</a>
+<a class="btn" href="https://t.me/BleRUBDC" target="_blank" rel="noopener">Наш Telegram-канал</a>
 </div>
 </div>
 <div class="phone" aria-hidden="true">
@@ -416,6 +422,20 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 <p id="fnone" hidden>Ничего не найдено</p>
 </section>
 
+<section class="page" id="community">
+<h1>Сообщество</h1>
+<p>Наши каналы, чат и форум: общайтесь, задавайте вопросы и следите за новостями.</p>
+<div class="grid">
+<a class="card lcard" href="https://t.me/BleRUBDC" target="_blank" rel="noopener"><span class="em">✈️</span><h3>Telegram-канал</h3><p>Главные новости и обновления</p><small>t.me/BleRUBDC</small></a>
+<a class="card lcard" href="https://t.me/BleRUBDCchat" target="_blank" rel="noopener"><span class="em">💬</span><h3>Чат</h3><p>Обсуждения и общение с сообществом</p><small>t.me/BleRUBDCchat</small></a>
+<a class="card lcard" href="https://t.me/forumBleRUBDC" target="_blank" rel="noopener"><span class="em">🧩</span><h3>Форум</h3><p>Вопросы, ответы и обмен знаниями</p><small>t.me/forumBleRUBDC</small></a>
+<a class="card lcard" href="https://www.youtube.com/@BleMessenger" target="_blank" rel="noopener"><span class="em">🎬</span><h3>YouTube</h3><p>Видео о BleMessenger</p><small>youtube.com/@BleMessenger</small></a>
+<a class="card lcard" href="https://www.tiktok.com/@blerubdc" target="_blank" rel="noopener"><span class="em">🎵</span><h3>TikTok</h3><p>Короткие видео о проекте</p><small>tiktok.com/@blerubdc</small></a>
+<a class="card lcard" href="#donate" data-go="donate"><span class="em">💜</span><h3>Поддержать</h3><p>Сбор на новый сервер</p><small>DonationAlerts</small></a>
+</div>
+<div class="note"><span class="em">🤝</span><div><h3>Сотрудничество и вопросы</h3><p>Партнёрства, запросы и креативные предложения: пишите @BlekMist.</p><a class="btn pri" href="https://t.me/BlekMist" target="_blank" rel="noopener">Написать @BlekMist</a></div></div>
+</section>
+
 <section class="page" id="new">
 <h1>Новинки</h1>
 <p>Свежие обновления BleMessenger в одном месте.</p>
@@ -423,7 +443,7 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 <div class="card fcard" style="--c:#d046c0"><span class="big">🎵</span><span class="chip">Новинка</span><h2>BleMusic</h2><p>Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.</p></div>
 <div class="card fcard" style="--c:#f5b01a"><span class="big">🎁</span><span class="chip">Новинка</span><h2>NFT-подарки</h2><p>Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.</p></div>
 </div>
-<div class="btns"><a class="btn pri" href="https://t.me/BleMessenger" target="_blank" rel="noopener">Новости в Telegram</a><button class="btn" data-go="reviews">Предложить идею</button></div>
+<div class="btns"><a class="btn pri" href="https://t.me/BleRUBDC" target="_blank" rel="noopener">Новости в Telegram</a><button class="btn" data-go="reviews">Предложить идею</button></div>
 </section>
 
 <section class="page" id="beta">
@@ -462,7 +482,7 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 <section class="page" id="team">
 <h1>Создатели и помощь в создании</h1>
 <p>BleMessenger появился благодаря людям, которые вложили в него время и идеи.</p>
-<div class="card lead"><div class="ring"><div>B</div></div><div><span class="crown">👑 Главный создатель</span><h2 style="margin:0 0 .3em">BlekMist</h2><p style="margin:0">Главный создатель BleMessenger — ведёт проект и развивает его вместе с командой.</p></div></div>
+<div class="card lead"><div class="ring"><div>B</div></div><div><span class="crown">👑 Главный создатель</span><h2 style="margin:0 0 .3em">BlekMist</h2><p style="margin:0">Главный создатель BleMessenger — ведёт проект и развивает его вместе с командой.</p><div class="btns" style="margin-top:14px"><a class="btn" href="https://t.me/BlekMist" target="_blank" rel="noopener">Написать @BlekMist</a></div></div></div>
 <h2 style="margin-top:36px">Помощь в создании</h2>
 <div class="team">
 <div class="card pers"><div class="av">S</div><div><h3>Studio</h3><p>Помощь в создании мессенджера</p></div></div>
@@ -471,9 +491,11 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 <h2 style="margin-top:44px">Следите за проектом</h2>
 <p>Новые версии, планы и закулисье — в наших соцсетях.</p>
 <div class="soc">
-<a class="btn" href="https://t.me/BleMessenger" target="_blank" rel="noopener">Telegram</a>
+<a class="btn" href="https://t.me/BleRUBDC" target="_blank" rel="noopener">Telegram</a>
+<a class="btn" href="https://t.me/BleRUBDCchat" target="_blank" rel="noopener">Чат</a>
+<a class="btn" href="https://t.me/forumBleRUBDC" target="_blank" rel="noopener">Форум</a>
 <a class="btn" href="https://www.youtube.com/@BleMessenger" target="_blank" rel="noopener">YouTube</a>
-<span class="btn" aria-disabled="true">TikTok — скоро</span>
+<a class="btn" href="https://www.tiktok.com/@blerubdc" target="_blank" rel="noopener">TikTok</a>
 </div>
 </section>
 <section class="page" id="donate">
@@ -507,11 +529,14 @@ nav button.act{background:rgba(255,255,255,.14);color:var(--tx)}
 
 <footer>
 <div class="soc">
-<a class="btn" href="https://t.me/BleMessenger" target="_blank" rel="noopener">Telegram</a>
+<a class="btn" href="https://t.me/BleRUBDC" target="_blank" rel="noopener">Telegram</a>
+<a class="btn" href="https://t.me/BleRUBDCchat" target="_blank" rel="noopener">Чат</a>
+<a class="btn" href="https://t.me/forumBleRUBDC" target="_blank" rel="noopener">Форум</a>
 <a class="btn" href="https://www.youtube.com/@BleMessenger" target="_blank" rel="noopener">YouTube</a>
-<span class="btn" aria-disabled="true">TikTok — скоро</span>
+<a class="btn" href="https://www.tiktok.com/@blerubdc" target="_blank" rel="noopener">TikTok</a>
 </div>
 <p style="margin:18px auto 0">© 2026 BleMessenger. Сделано BlekMist, Studio и Suntsov_gera.</p>
+<p style="margin:14px auto 0">Сотрудничество и вопросы: <a href="https://t.me/BlekMist" target="_blank" rel="noopener" style="color:var(--a);font-weight:700">@BlekMist</a></p>
 <p style="margin:6px auto 0;font-size:.8rem">Версия сайта 3.0</p>
 </footer>
 <div id="prog"></div>
@@ -527,7 +552,7 @@ apk:"https://www.dropbox.com/scl/fi/x5x5oajijh97qvnsr7zmy/app-release-2.apk?rlke
 // Адрес базы Firebase Realtime Database для счётчика, отзывов и идей, например "https://имя-проекта-default-rtdb.firebaseio.com"
 var BACKEND={dbUrl:"https://blemessengerdownload-default-rtdb.firebaseio.com"};
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var PAGES=["home","download","new","guide","specs","faq","beta","reviews","team","thanks","donate"];
+var PAGES=["home","download","new","guide","specs","faq","beta","reviews","team","thanks","donate","community"];
 function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
 function go(p,push){
   if(PAGES.indexOf(p)<0)p="home";
@@ -650,7 +675,7 @@ var lang='ru',EN={
 'Отзывы и предложения':'Reviews and suggestions','Расскажите, как вам BleMessenger, и подскажите, что в нём улучшить.':'Tell us what you think of BleMessenger and what to improve.','Оставить отзыв':'Leave a review','Предложить идею':'Suggest an idea','Напишите, какой функции не хватает в мессенджере.':'Tell us which feature the messenger is missing.','Отправить отзыв':'Send review','Отправить идею':'Send idea','Что пишут пользователи':'What users write','Ваше имя (можно пропустить)':'Your name (optional)','Что понравилось, а что нет?':'What did you like and what not?','Хочу, чтобы в BleMessenger появилось…':'I want BleMessenger to have…','Ваше имя':'Your name','Текст отзыва':'Review text','Ваша идея':'Your idea','Оценка':'Rating','Разделы':'Sections','Сменить тему':'Toggle theme','Открыть меню':'Open menu','Язык':'Language','Поделиться сайтом':'Share the site','Скачайте мессенджер BleMessenger':'Get the BleMessenger messenger',
 'Отзывы появятся здесь, когда сайт будет подключён к базе данных.':'Reviews will appear here once the site is connected to the database.','Пока нет отзывов. Станьте первым!':'No reviews yet. Be the first!','Не удалось загрузить отзывы. Попробуйте позже.':'Could not load reviews. Try again later.','Аноним':'Anonymous','Выберите оценку':'Choose a rating','Напишите хотя бы пару слов':'Write at least a few words','Спасибо за отзыв!':'Thanks for your review!','Опишите идею хотя бы парой слов':'Describe your idea in a few words','Спасибо! Идея отправлена':'Thanks! Idea sent','Не удалось отправить. Попробуйте позже':'Could not send. Try again later','Отправка пока не подключена':'Sending is not connected yet','Скопировано':'Copied','Не удалось скопировать':'Could not copy','Ссылка скопирована':'Link copied','Версия для Linux скоро появится. Следите за новостями в Telegram':'The Linux version is coming soon. Follow the news on Telegram','Файл скоро появится. Следите за новостями в Telegram':'The file is coming soon. Follow the news on Telegram',
 'Создатели и помощь в создании':'Creators and contributors','BleMessenger появился благодаря людям, которые вложили в него время и идеи.':'BleMessenger exists thanks to people who put their time and ideas into it.','👑 Главный создатель':'👑 Lead creator','Главный создатель BleMessenger — ведёт проект и развивает его вместе с командой.':'Lead creator of BleMessenger. Runs the project and grows it together with the team.','Помощь в создании':'Contributors','Помощь в создании мессенджера':'Helped build the messenger','Следите за проектом':'Follow the project','Новые версии, планы и закулисье — в наших соцсетях.':'New versions, plans and behind the scenes on our social networks.','TikTok — скоро':'TikTok coming soon','© 2026 BleMessenger. Сделано BlekMist, Studio и Suntsov_gera.':'© 2026 BleMessenger. Made by BlekMist, Studio and Suntsov_gera.',
-'Новинки: BleMusic и NFT-подарки':'New: BleMusic and NFT gifts','Новинки':'New','Новинка':'New','NFT-подарки':'NFT gifts','Свежие обновления BleMessenger в одном месте.':'Fresh BleMessenger updates in one place.','Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are releasing BleMusic. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are launching NFT gifts. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Новости в Telegram':'News on Telegram','Версия сайта 3.0':'Site version 3.0','Открыть Web-версию':'Open the Web version','Откройте мессенджер в браузере, без установки':'Open the messenger in your browser, no installation','Можно ли пользоваться без установки?':'Can I use it without installing?','Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.':'Yes. Open the Web version on the download page and use the messenger right in your browser.',
+'Новинки: BleMusic и NFT-подарки':'New: BleMusic and NFT gifts','Новинки':'New','Новинка':'New','NFT-подарки':'NFT gifts','Свежие обновления BleMessenger в одном месте.':'Fresh BleMessenger updates in one place.','Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are releasing BleMusic. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are launching NFT gifts. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Новости в Telegram':'News on Telegram','Сообщество':'Community','Наши каналы, чат и форум: общайтесь, задавайте вопросы и следите за новостями.':'Our channel, chat and forum: talk, ask questions and follow the news.','Telegram-канал':'Telegram channel','Главные новости и обновления':'Main news and updates','Чат':'Chat','Обсуждения и общение с сообществом':'Discussions and community chat','Форум':'Forum','Вопросы, ответы и обмен знаниями':'Questions, answers and knowledge sharing','Видео о BleMessenger':'Videos about BleMessenger','Короткие видео о проекте':'Short videos about the project','Сотрудничество и вопросы':'Partnerships and questions','Партнёрства, запросы и креативные предложения: пишите @BlekMist.':'Partnerships, requests and creative ideas: write to @BlekMist.','Написать @BlekMist':'Message @BlekMist','Сотрудничество и вопросы:':'Partnerships and questions:','Версия сайта 3.0':'Site version 3.0','Открыть Web-версию':'Open the Web version','Откройте мессенджер в браузере, без установки':'Open the messenger in your browser, no installation','Можно ли пользоваться без установки?':'Can I use it without installing?','Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.':'Yes. Open the Web version on the download page and use the messenger right in your browser.',
 'Бета-тест':'Beta test','Бета-тест и известные особенности':'Beta test and known issues','BleMessenger сейчас в бета-тесте: мы ещё дорабатываем мессенджер, поэтому что-то может работать не идеально. Спасибо, что тестируете его вместе с нами.':'BleMessenger is in beta testing: we are still polishing the messenger, so something may not work perfectly. Thank you for testing it with us.','Лимит сервера':'Server limit','Пропали все медиа':'All media disappeared','Если у вас пропали все медиа, значит закончился дневной лимит сервера. Сообщения при этом продолжают работать.':'If all your media disappeared, the daily server limit has run out. Messages keep working in the meantime.','Медиа работают всегда. Нужно просто дождаться нового дня, когда лимит обнулится.':'Media always works. Just wait for the new day when the limit resets.','Пропали все медиа?':'All media gone?','Это дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день.':'This is the daily server limit. Messages keep working and media returns on the new day.','Подробнее':'Learn more','Что такое бета-тест':'What is a beta test','Это пробная версия: мы проверяем мессенджер вместе с вами, поэтому возможны ошибки.':'This is a trial version: we test the messenger together with you, so bugs are possible.','Чем можно помочь':'How you can help','Пользуйтесь мессенджером и сообщайте о проблемах через форму ниже или на вкладке «Отзывы».':'Use the messenger and report problems with the form below or on the “Reviews” tab.','Что дальше':'What next','Исправления и новые функции выходят в обновлениях. Новости мы публикуем в Telegram-канале.':'Fixes and new features come in updates. We post news in the Telegram channel.','Нашли ошибку?':'Found a bug?','Опишите, что произошло, и на каком устройстве. Это поможет нам исправить быстрее.':'Describe what happened and on which device. It helps us fix it faster.','Устройство (например, Windows 11 или Android 14)':'Device (for example, Windows 11 or Android 14)','Что случилось?':'What happened?','Устройство':'Device','Описание ошибки':'Bug description','Отправить отчёт':'Send report','Спасибо! Отчёт отправлен':'Thanks! Report sent','Опишите проблему хотя бы парой слов':'Describe the problem in a few words','Идёт бета-тест BleMessenger.':'BleMessenger beta test is on.','Известные особенности':'Known issues','Закрыть':'Close','Наверх':'Back to top','Почему пропали все медиа?':'Why did all media disappear?','Скорее всего, закончился дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день, когда лимит обнулится. Подробности на вкладке «Бета-тест».':'Most likely the daily server limit has run out. Messages keep working and media returns on the new day when the limit resets. See the “Beta test” tab for details.',
 'Благодарность':'Thanks','Спасибо всем, кто принял участие в бета-тесте BleMessenger. Вы помогли сделать мессенджер лучше.':'Thank you to everyone who took part in the BleMessenger beta test. You helped make the messenger better.','участников бета-теста':'beta testers','Бета-тестер':'Beta tester','Хотите помочь проекту?':'Want to help the project?','Скачайте бета-версию':'Download the beta version','и расскажите, что можно улучшить.':'and tell us what to improve.',
 'Поддержать':'Support','Ещё ▾':'More ▾','Поддержать проект':'Support the project','Мы собираем средства на новый сервер для BleMessenger. Любая сумма поможет проекту расти.':'We are raising funds for a new BleMessenger server. Any amount helps the project grow.','Сбор на сервер':'Server fundraiser','Поддержать на DonationAlerts':'Support on DonationAlerts','Скопировать ссылку на донат':'Copy donation link','Если шкала не отображается,':'If the progress bar does not show,','откройте её в отдельной вкладке':'open it in a separate tab','Как отправить донат':'How to donate','Откройте страницу доната.':'Open the donation page.','Нажмите «Поддержать на DonationAlerts».':'Click “Support on DonationAlerts”.','Выберите сумму.':'Choose an amount.','Укажите, сколько хотите отправить.':'Enter how much you want to send.','Описание не обязательно.':'The description is optional.','Можно оставить пустым или написать пару слов.':'You can leave it empty or write a few words.','Выберите сбор.':'Choose the fundraiser.','В списке сборов отметьте «На сервер BleMessenger».':'In the list of fundraisers select “На сервер BleMessenger”.','Завершите платёж.':'Complete the payment.','Следуйте подсказкам на странице DonationAlerts.':'Follow the prompts on the DonationAlerts page.','Спасибо за поддержку!':'Thank you for your support!','Сбор на новый сервер':'Fundraiser for a new server','Помогите BleMessenger расти: любая сумма приближает нас к цели.':'Help BleMessenger grow: any amount brings us closer to the goal.',};
