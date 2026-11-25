@@ -295,11 +295,66 @@ a.card{color:inherit;text-decoration:none;display:block}
 .lcard::after{content:'↗';position:absolute;top:18px;right:22px;color:var(--mut);font-size:1.1rem;transition:transform .2s}
 .lcard:hover::after{transform:translate(3px,-3px);color:var(--tx)}
 .lcard small{display:block;margin-top:12px;color:var(--mut);font-size:.8rem;opacity:.85}
+/* new year */
+:root{--sky:linear-gradient(180deg,#eef6ff,#cfe3fb);--a:#d4283f;--b:#b57f00;--mut:#3d4f73;--tx:#0c1a33;--bg:#e6f1ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme='light']){--sky:linear-gradient(180deg,#070c20,#0b1a3a 55%,#0e2a52);--a:#f2506a;--b:#ffd25a;--bg:#060b1c;--tx:#f3f7ff;--mut:#cdd8f0;--card:#0e1830}}
+:root[data-theme='dark']{--sky:linear-gradient(180deg,#070c20,#0b1a3a 55%,#0e2a52);--a:#f2506a;--b:#ffd25a;--bg:#060b1c;--tx:#f3f7ff;--mut:#cdd8f0;--card:#0e1830}
+body{background-image:radial-gradient(60vw 55vh at 8% 0%,rgba(70,130,255,.32),transparent 62%),radial-gradient(50vw 50vh at 96% 8%,rgba(160,100,255,.22),transparent 60%),radial-gradient(60vw 50vh at 50% 112%,rgba(150,210,255,.3),transparent 60%),var(--sky)}
+body::after{display:block;left:0;right:0;height:34vh;transform:none;-webkit-mask-image:none;mask-image:none;animation:none;opacity:1;background-size:auto;background-image:radial-gradient(70% 100% at 20% 100%,rgba(255,255,255,.2),transparent 70%),radial-gradient(60% 100% at 82% 100%,rgba(190,225,255,.18),transparent 70%)}
+.glow{opacity:.16}.g1{background:#3a78ff}.g2{background:#ff5a6e}.g3{background:#3ddc97}
+.bub{display:none}
+h1{text-shadow:0 0 36px rgba(255,255,255,.18)}
+.btn.pri{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),linear-gradient(135deg,#d92b47,#ff8a3d);box-shadow:0 14px 34px -12px #ff4d3d,inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 6px rgba(0,0,0,.15)}
+.btn.pri:hover{box-shadow:0 18px 40px -12px #ff5a3d,inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 6px rgba(0,0,0,.15)}
+.btn.pri:active{box-shadow:0 8px 20px -10px #ff4d3d,inset 0 1px 0 rgba(255,255,255,.5)}
+.m.o,.crown{background:linear-gradient(135deg,#d92b47,#ff8a3d)}
+.av{background-image:linear-gradient(135deg,#d92b47,#ff8a3d)}
+.ring{background-image:conic-gradient(#ff5a6e,#ffd25a,#3ddc97,#58a6ff,#ff5a6e)}
+.lead{background:linear-gradient(135deg,rgba(255,90,110,.22),var(--g2))}
+.ann{background:repeating-linear-gradient(135deg,#c81e3a 0 16px,#a4152e 16px 32px);-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;font-weight:700}
+.logo .mark{position:relative;overflow:visible}
+.logo .mark::before{content:'';position:absolute;left:-5px;top:-14px;width:32px;height:22px;background:linear-gradient(#ff4a5f 0 68%,#fff 68%);clip-path:polygon(0 100%,30% 14%,66% 0,100% 56%,100% 100%);transform:rotate(-14deg)}
+.logo .mark::after{content:'';position:absolute;left:24px;top:-13px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#snowbtn.off{opacity:.4}
+.garland{position:relative;height:30px;overflow:hidden;pointer-events:none}
+.garland::before{content:'';position:absolute;left:0;right:0;top:3px;height:2px;background:rgba(10,10,20,.7)}
+.garland i{position:absolute;top:5px;width:10px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:50% 0;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.orn{position:fixed;top:0;z-index:3;pointer-events:none;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate;display:none;flex-direction:column;align-items:center}
+.orn::before{content:'';width:2px;height:var(--l);background:linear-gradient(#e9e9e9,#8a8a8a)}
+.orn i{position:relative;width:44px;height:44px;border-radius:50%;margin-top:-1px;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 7%,transparent 26%),radial-gradient(circle at 50% 55%,var(--c1),var(--c2));box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),0 10px 24px -8px var(--c1)}
+.orn i::before{content:'';position:absolute;top:-7px;left:50%;width:14px;height:9px;transform:translateX(-50%);background:linear-gradient(#ffe38a,#c9962a);border-radius:3px}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (min-width:1250px){.o1,.o3{display:flex}}
+@media (min-width:1500px){.o2,.o4{display:flex}}
+.ny,.tile{background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--gb);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 14px 40px -16px var(--gs),inset 0 1px 0 var(--hi)}
+.ny{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 26px;border-radius:28px;margin:22px 0;background:linear-gradient(135deg,rgba(255,90,110,.26),var(--g2))}
+.ny h3{margin:0 0 4px;font-size:1.25rem}
+.cd{display:flex;gap:12px;flex-wrap:wrap;perspective:600px}
+.tile{min-width:88px;padding:12px 14px;border-radius:20px;text-align:center}
+.tile b{display:block;font:800 2rem/1.1 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.tile b.flip{animation:flip .5s ease}
+@keyframes flip{from{transform:rotateX(-90deg);opacity:0}}
+.tile span{font-size:.8rem;color:var(--mut)}
+body{background-size:auto;background-repeat:no-repeat}
+nav button{white-space:nowrap;padding:8px 9px}
+.bt.v3{display:none}
+@media (max-width:560px){.bar{gap:4px;padding:10px 10px}.bt{display:none}.ic{padding:8px 7px;font-size:1rem}.logo{font-size:.95rem;gap:8px}.logo .mark{width:32px;height:32px}}
+@media (max-width:400px){#share{display:none}}
+@media (max-width:340px){.logo{font-size:0}}
+@media (max-width:1320px){nav{background:color-mix(in srgb,var(--bg) 95%,transparent)}.menu2{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}}
 </style>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="orn o1" style="--l:170px;--c1:#ff4d5e;--c2:#a5102a;left:2.2vw" aria-hidden="true"><i></i></div>
+<div class="orn o2" style="--l:120px;--c1:#ffd25a;--c2:#c98f12;left:6.5vw;animation-delay:-2s" aria-hidden="true"><i></i></div>
+<div class="orn o3" style="--l:200px;--c1:#58a6ff;--c2:#1b4fb0;right:2.5vw;animation-delay:-1s" aria-hidden="true"><i></i></div>
+<div class="orn o4" style="--l:130px;--c1:#3ddc97;--c2:#12805a;right:7vw;animation-delay:-3s" aria-hidden="true"><i></i></div>
 <div class="ann" id="ann"><span>Идёт бета-тест BleMessenger. <a href="#beta" data-go="beta">Известные особенности</a></span><button class="x" id="annx" aria-label="Закрыть">×</button></div>
+<div class="garland" id="garland" aria-hidden="true"></div>
 <header><div class="bar">
 <a class="logo" href="#home" data-go="home"><span class="mark" role="img" aria-label="BleMessenger"></span>BleMessenger<span class="bt">BETA</span><span class="bt v3">v3.0</span></a>
 <nav id="nav" aria-label="Разделы">
@@ -319,6 +374,7 @@ a.card{color:inherit;text-decoration:none;display:block}
 </div></div>
 </nav>
 <button class="ic" id="theme" aria-label="Сменить тему">🌓</button>
+<button class="ic" id="snowbtn" aria-label="Снег">❄️</button>
 <button class="ic" id="lang" aria-label="Язык">EN</button>
 <button class="ic" id="share" aria-label="Поделиться сайтом">🔗</button>
 <button class="ic" id="menu" aria-label="Открыть меню">☰</button>
@@ -328,7 +384,7 @@ a.card{color:inherit;text-decoration:none;display:block}
 <section class="page" id="home">
 <div class="hero">
 <div>
-<button class="pill" data-go="new"><i></i>Новинки: BleMusic и NFT-подарки</button>
+<button class="pill" data-go="new"><i></i>🎄 С наступающим Новым годом! Смотрите новинки</button>
 <h1>Общайтесь легко, быстро и по-своему</h1>
 <p>BleMessenger — мессенджер, который мы делаем сами и развиваем вместе с вами. Скачайте его на Windows, Linux или Android за пару минут.</p>
 <div class="btns">
@@ -342,6 +398,7 @@ a.card{color:inherit;text-decoration:none;display:block}
 <div class="chat" id="chat"></div>
 </div>
 </div>
+<div class="ny" id="nybox"><div><h3>🎄 До Нового года</h3><p id="nytxt" style="margin:0"></p></div><div class="cd" id="cd"><div class="tile"><b id="cd-d">0</b><span id="cl-d"></span></div><div class="tile"><b id="cd-h">00</b><span id="cl-h"></span></div><div class="tile"><b id="cd-m">00</b><span id="cl-m"></span></div><div class="tile"><b id="cd-s">00</b><span id="cl-s"></span></div></div></div>
 <div class="note"><span class="em">📦</span><div><h3>Пропали все медиа?</h3><p>Это дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день.</p><button class="btn" data-go="beta">Подробнее</button></div></div>
 <div class="note"><span class="em">💜</span><div><h3>Сбор на новый сервер</h3><p>Помогите BleMessenger расти: любая сумма приближает нас к цели.</p><button class="btn pri" data-go="donate">Поддержать</button></div></div>
 <div class="grid">
@@ -536,6 +593,7 @@ a.card{color:inherit;text-decoration:none;display:block}
 <a class="btn" href="https://www.tiktok.com/@blerubdc" target="_blank" rel="noopener">TikTok</a>
 </div>
 <p style="margin:18px auto 0">© 2026 BleMessenger. Сделано BlekMist, Studio и Suntsov_gera.</p>
+<p style="margin:0 auto 10px;font-weight:700">🎄 С наступающим Новым годом!</p>
 <p style="margin:14px auto 0">Сотрудничество и вопросы: <a href="https://t.me/BlekMist" target="_blank" rel="noopener" style="color:var(--a);font-weight:700">@BlekMist</a></p>
 <p style="margin:6px auto 0;font-size:.8rem">Версия сайта 3.0</p>
 </footer>
@@ -675,7 +733,7 @@ var lang='ru',EN={
 'Отзывы и предложения':'Reviews and suggestions','Расскажите, как вам BleMessenger, и подскажите, что в нём улучшить.':'Tell us what you think of BleMessenger and what to improve.','Оставить отзыв':'Leave a review','Предложить идею':'Suggest an idea','Напишите, какой функции не хватает в мессенджере.':'Tell us which feature the messenger is missing.','Отправить отзыв':'Send review','Отправить идею':'Send idea','Что пишут пользователи':'What users write','Ваше имя (можно пропустить)':'Your name (optional)','Что понравилось, а что нет?':'What did you like and what not?','Хочу, чтобы в BleMessenger появилось…':'I want BleMessenger to have…','Ваше имя':'Your name','Текст отзыва':'Review text','Ваша идея':'Your idea','Оценка':'Rating','Разделы':'Sections','Сменить тему':'Toggle theme','Открыть меню':'Open menu','Язык':'Language','Поделиться сайтом':'Share the site','Скачайте мессенджер BleMessenger':'Get the BleMessenger messenger',
 'Отзывы появятся здесь, когда сайт будет подключён к базе данных.':'Reviews will appear here once the site is connected to the database.','Пока нет отзывов. Станьте первым!':'No reviews yet. Be the first!','Не удалось загрузить отзывы. Попробуйте позже.':'Could not load reviews. Try again later.','Аноним':'Anonymous','Выберите оценку':'Choose a rating','Напишите хотя бы пару слов':'Write at least a few words','Спасибо за отзыв!':'Thanks for your review!','Опишите идею хотя бы парой слов':'Describe your idea in a few words','Спасибо! Идея отправлена':'Thanks! Idea sent','Не удалось отправить. Попробуйте позже':'Could not send. Try again later','Отправка пока не подключена':'Sending is not connected yet','Скопировано':'Copied','Не удалось скопировать':'Could not copy','Ссылка скопирована':'Link copied','Версия для Linux скоро появится. Следите за новостями в Telegram':'The Linux version is coming soon. Follow the news on Telegram','Файл скоро появится. Следите за новостями в Telegram':'The file is coming soon. Follow the news on Telegram',
 'Создатели и помощь в создании':'Creators and contributors','BleMessenger появился благодаря людям, которые вложили в него время и идеи.':'BleMessenger exists thanks to people who put their time and ideas into it.','👑 Главный создатель':'👑 Lead creator','Главный создатель BleMessenger — ведёт проект и развивает его вместе с командой.':'Lead creator of BleMessenger. Runs the project and grows it together with the team.','Помощь в создании':'Contributors','Помощь в создании мессенджера':'Helped build the messenger','Следите за проектом':'Follow the project','Новые версии, планы и закулисье — в наших соцсетях.':'New versions, plans and behind the scenes on our social networks.','TikTok — скоро':'TikTok coming soon','© 2026 BleMessenger. Сделано BlekMist, Studio и Suntsov_gera.':'© 2026 BleMessenger. Made by BlekMist, Studio and Suntsov_gera.',
-'Новинки: BleMusic и NFT-подарки':'New: BleMusic and NFT gifts','Новинки':'New','Новинка':'New','NFT-подарки':'NFT gifts','Свежие обновления BleMessenger в одном месте.':'Fresh BleMessenger updates in one place.','Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are releasing BleMusic. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are launching NFT gifts. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Новости в Telegram':'News on Telegram','Сообщество':'Community','Наши каналы, чат и форум: общайтесь, задавайте вопросы и следите за новостями.':'Our channel, chat and forum: talk, ask questions and follow the news.','Telegram-канал':'Telegram channel','Главные новости и обновления':'Main news and updates','Чат':'Chat','Обсуждения и общение с сообществом':'Discussions and community chat','Форум':'Forum','Вопросы, ответы и обмен знаниями':'Questions, answers and knowledge sharing','Видео о BleMessenger':'Videos about BleMessenger','Короткие видео о проекте':'Short videos about the project','Сотрудничество и вопросы':'Partnerships and questions','Партнёрства, запросы и креативные предложения: пишите @BlekMist.':'Partnerships, requests and creative ideas: write to @BlekMist.','Написать @BlekMist':'Message @BlekMist','Сотрудничество и вопросы:':'Partnerships and questions:','Версия сайта 3.0':'Site version 3.0','Открыть Web-версию':'Open the Web version','Откройте мессенджер в браузере, без установки':'Open the messenger in your browser, no installation','Можно ли пользоваться без установки?':'Can I use it without installing?','Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.':'Yes. Open the Web version on the download page and use the messenger right in your browser.',
+'Новинки: BleMusic и NFT-подарки':'New: BleMusic and NFT gifts','Новинки':'New','Новинка':'New','NFT-подарки':'NFT gifts','Свежие обновления BleMessenger в одном месте.':'Fresh BleMessenger updates in one place.','Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are releasing BleMusic. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are launching NFT gifts. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Новости в Telegram':'News on Telegram','Сообщество':'Community','Наши каналы, чат и форум: общайтесь, задавайте вопросы и следите за новостями.':'Our channel, chat and forum: talk, ask questions and follow the news.','Telegram-канал':'Telegram channel','Главные новости и обновления':'Main news and updates','Чат':'Chat','Обсуждения и общение с сообществом':'Discussions and community chat','Форум':'Forum','Вопросы, ответы и обмен знаниями':'Questions, answers and knowledge sharing','Видео о BleMessenger':'Videos about BleMessenger','Короткие видео о проекте':'Short videos about the project','Сотрудничество и вопросы':'Partnerships and questions','Партнёрства, запросы и креативные предложения: пишите @BlekMist.':'Partnerships, requests and creative ideas: write to @BlekMist.','Написать @BlekMist':'Message @BlekMist','🎄 До Нового года':'🎄 Until the New Year','Снег':'Snow','🎄 С наступающим Новым годом! Смотрите новинки':'🎄 Happy holidays! See what’s new','🎄 С наступающим Новым годом!':'🎄 Happy holidays!','Сотрудничество и вопросы:':'Partnerships and questions:','Версия сайта 3.0':'Site version 3.0','Открыть Web-версию':'Open the Web version','Откройте мессенджер в браузере, без установки':'Open the messenger in your browser, no installation','Можно ли пользоваться без установки?':'Can I use it without installing?','Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.':'Yes. Open the Web version on the download page and use the messenger right in your browser.',
 'Бета-тест':'Beta test','Бета-тест и известные особенности':'Beta test and known issues','BleMessenger сейчас в бета-тесте: мы ещё дорабатываем мессенджер, поэтому что-то может работать не идеально. Спасибо, что тестируете его вместе с нами.':'BleMessenger is in beta testing: we are still polishing the messenger, so something may not work perfectly. Thank you for testing it with us.','Лимит сервера':'Server limit','Пропали все медиа':'All media disappeared','Если у вас пропали все медиа, значит закончился дневной лимит сервера. Сообщения при этом продолжают работать.':'If all your media disappeared, the daily server limit has run out. Messages keep working in the meantime.','Медиа работают всегда. Нужно просто дождаться нового дня, когда лимит обнулится.':'Media always works. Just wait for the new day when the limit resets.','Пропали все медиа?':'All media gone?','Это дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день.':'This is the daily server limit. Messages keep working and media returns on the new day.','Подробнее':'Learn more','Что такое бета-тест':'What is a beta test','Это пробная версия: мы проверяем мессенджер вместе с вами, поэтому возможны ошибки.':'This is a trial version: we test the messenger together with you, so bugs are possible.','Чем можно помочь':'How you can help','Пользуйтесь мессенджером и сообщайте о проблемах через форму ниже или на вкладке «Отзывы».':'Use the messenger and report problems with the form below or on the “Reviews” tab.','Что дальше':'What next','Исправления и новые функции выходят в обновлениях. Новости мы публикуем в Telegram-канале.':'Fixes and new features come in updates. We post news in the Telegram channel.','Нашли ошибку?':'Found a bug?','Опишите, что произошло, и на каком устройстве. Это поможет нам исправить быстрее.':'Describe what happened and on which device. It helps us fix it faster.','Устройство (например, Windows 11 или Android 14)':'Device (for example, Windows 11 or Android 14)','Что случилось?':'What happened?','Устройство':'Device','Описание ошибки':'Bug description','Отправить отчёт':'Send report','Спасибо! Отчёт отправлен':'Thanks! Report sent','Опишите проблему хотя бы парой слов':'Describe the problem in a few words','Идёт бета-тест BleMessenger.':'BleMessenger beta test is on.','Известные особенности':'Known issues','Закрыть':'Close','Наверх':'Back to top','Почему пропали все медиа?':'Why did all media disappear?','Скорее всего, закончился дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день, когда лимит обнулится. Подробности на вкладке «Бета-тест».':'Most likely the daily server limit has run out. Messages keep working and media returns on the new day when the limit resets. See the “Beta test” tab for details.',
 'Благодарность':'Thanks','Спасибо всем, кто принял участие в бета-тесте BleMessenger. Вы помогли сделать мессенджер лучше.':'Thank you to everyone who took part in the BleMessenger beta test. You helped make the messenger better.','участников бета-теста':'beta testers','Бета-тестер':'Beta tester','Хотите помочь проекту?':'Want to help the project?','Скачайте бета-версию':'Download the beta version','и расскажите, что можно улучшить.':'and tell us what to improve.',
 'Поддержать':'Support','Ещё ▾':'More ▾','Поддержать проект':'Support the project','Мы собираем средства на новый сервер для BleMessenger. Любая сумма поможет проекту расти.':'We are raising funds for a new BleMessenger server. Any amount helps the project grow.','Сбор на сервер':'Server fundraiser','Поддержать на DonationAlerts':'Support on DonationAlerts','Скопировать ссылку на донат':'Copy donation link','Если шкала не отображается,':'If the progress bar does not show,','откройте её в отдельной вкладке':'open it in a separate tab','Как отправить донат':'How to donate','Откройте страницу доната.':'Open the donation page.','Нажмите «Поддержать на DonationAlerts».':'Click “Support on DonationAlerts”.','Выберите сумму.':'Choose an amount.','Укажите, сколько хотите отправить.':'Enter how much you want to send.','Описание не обязательно.':'The description is optional.','Можно оставить пустым или написать пару слов.':'You can leave it empty or write a few words.','Выберите сбор.':'Choose the fundraiser.','В списке сборов отметьте «На сервер BleMessenger».':'In the list of fundraisers select “На сервер BleMessenger”.','Завершите платёж.':'Complete the payment.','Следуйте подсказкам на странице DonationAlerts.':'Follow the prompts on the DonationAlerts page.','Спасибо за поддержку!':'Thank you for your support!','Сбор на новый сервер':'Fundraiser for a new server','Помогите BleMessenger расти: любая сумма приближает нас к цели.':'Help BleMessenger grow: any amount brings us closer to the goal.',};
@@ -728,6 +786,34 @@ tp.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'}
 $('#morebtn').addEventListener('click',function(e){e.stopPropagation();var o=this.parentNode.classList.toggle('open');this.setAttribute('aria-expanded',o)});
 document.addEventListener('click',function(){var m=$('.more');if(m)m.classList.remove('open')});
 $('#dcopy').addEventListener('click',function(){var u='https://www.donationalerts.com/r/blekmist__';try{navigator.clipboard.writeText(u).then(function(){toast('Скопировано')},function(){toast('Не удалось скопировать')})}catch(e){toast('Не удалось скопировать')}});
+var root2=document.documentElement;
+function isDark(){var t=root2.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+var sc=$('#snow'),sx=sc.getContext('2d'),flakes=[],raf=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sizeSnow(){sc.width=innerWidth;sc.height=innerHeight}
+function mkFlakes(){var n=Math.min(140,Math.round(innerWidth/9));flakes=[];for(var i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.6+.8,v:Math.random()*.9+.4,s:Math.random()*6.28,d:Math.random()*.6+.2})}
+function drawSnow(){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle=isDark()?'rgba(255,255,255,.85)':'rgba(110,150,225,.85)';sx.beginPath();flakes.forEach(function(f){f.s+=.01*f.d;f.y+=f.v;f.x+=Math.sin(f.s)*.5;if(f.y>sc.height+5){f.y=-5;f.x=Math.random()*sc.width}sx.moveTo(f.x+f.r,f.y);sx.arc(f.x,f.y,f.r,0,6.283)});sx.fill();raf=requestAnimationFrame(drawSnow)}
+var snowOn=false;
+function snow(on,save){snowOn=on;cancelAnimationFrame(raf);sx.clearRect(0,0,sc.width,sc.height);sc.style.display=on?'block':'none';$('#snowbtn').classList.toggle('off',!on);if(on){sizeSnow();mkFlakes();drawSnow()}if(save){try{localStorage.setItem('ble-snow',on?'1':'0')}catch(e){}}}
+$('#snowbtn').addEventListener('click',function(){snow(!snowOn,true)});
+addEventListener('resize',function(){if(snowOn){sizeSnow();mkFlakes()}});
+document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(snowOn&&!document.hidden)drawSnow()});
+var savedSnow=null;try{savedSnow=localStorage.getItem('ble-snow')}catch(e){}
+snow(savedSnow===null?!calm:savedSnow==='1',false);
+function garland(){var g=$('#garland');g.textContent='';var n=Math.ceil(innerWidth/40),cols=['#ff4d5e','#ffd25a','#3ddc97','#58a6ff'];for(var i=0;i<n;i++){var b=document.createElement('i'),c=cols[i%4];b.style.cssText='left:'+(i*40+12)+'px;background:'+c+';box-shadow:0 0 12px 3px '+c+';animation-delay:'+(i%5*0.35)+'s;transform:rotate('+((i%3-1)*9)+'deg)';g.appendChild(b)}}
+garland();addEventListener('resize',garland);
+function plural(n,f){var a=n%100,b=n%10;return a>10&&a<20?f[2]:b===1?f[0]:b>1&&b<5?f[1]:f[2]}
+function tick(){
+ var box=$('#nybox');if(!box)return;var now=new Date(),t=new Date(2027,0,1),en=lang==='en';
+ if(now>=new Date(2027,0,15)){box.style.display='none';return}
+ if(now>=t){$('#cd').style.display='none';$('#nytxt').textContent=en?'Happy New Year! \ud83c\udf89':'\u0421 \u041d\u043e\u0432\u044b\u043c \u0433\u043e\u0434\u043e\u043c! \ud83c\udf89';return}
+ $('#cd').style.display='';$('#nytxt').textContent=en?'Until January 1':'\u0414\u043e 1 \u044f\u043d\u0432\u0430\u0440\u044f';
+ var S=Math.floor((t-now)/1000),v=[Math.floor(S/86400),Math.floor(S%86400/3600),Math.floor(S%3600/60),S%60],
+ L=en?[['day','days'],['hour','hours'],['minute','minutes'],['second','seconds']]:[['\u0434\u0435\u043d\u044c','\u0434\u043d\u044f','\u0434\u043d\u0435\u0439'],['\u0447\u0430\u0441','\u0447\u0430\u0441\u0430','\u0447\u0430\u0441\u043e\u0432'],['\u043c\u0438\u043d\u0443\u0442\u0430','\u043c\u0438\u043d\u0443\u0442\u044b','\u043c\u0438\u043d\u0443\u0442'],['\u0441\u0435\u043a\u0443\u043d\u0434\u0430','\u0441\u0435\u043a\u0443\u043d\u0434\u044b','\u0441\u0435\u043a\u0443\u043d\u0434']];
+ ['d','h','m','s'].forEach(function(k,i){var b=$('#cd-'+k),txt=i?(v[i]<10?'0':'')+v[i]:String(v[i]);
+  if(b.textContent!==txt){b.textContent=txt;b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip')}
+  $('#cl-'+k).textContent=en?(v[i]===1?L[i][0]:L[i][1]):plural(v[i],L[i])});
+}
+tick();setInterval(tick,1000);
 var fine=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(fine){
  var hero=$('.hero'),ph=$('.phone');
