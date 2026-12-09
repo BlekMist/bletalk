@@ -1,15 +1,525 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
+<html lang="ru"><head>
+<meta charset="utf-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0.0px !important;
+  --safe-bottom: 0.0px !important;
+  --safe-left: 0.0px !important;
+  --safe-right: 0.0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
 <script>try{if(Date.now()<Date.parse("2026-12-02T00:00:00+03:00")&&!/[?&]preview/.test(location.search))document.documentElement.className+=" locked"}catch(e){}</script>
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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2lQ9enh2drbatm1btmrVqn9eunTpW0gKX8znnJ+IhZ57ARGZWbZs2VsmJiY+tnnz5gwIMUZdcDsW1qnaXEcmDGq4++67s7GxsY8tXbr0LSIyczJgPilA916o9l1mX/3qV791Zmbmrzdt2mSNMaqqcQHUzw4355l0eWpAR0DvvPNOOz09/devetWr3iois71KupN5HfM4Dj6oqohI+5WvfOXbN23a9IEvfelLxiRUh4Uy04X1RIFcu65BRMznP/95s2nTpg/ccMMNbxeRdo258FR+gLmW6J/+6Z/+4U9/+tMHNa3Kex91YS2sE6zaPT1uVVUVVbVSVf3Upz518F3vetcP92zovPjtpJd7ArepqKpyyy232JtuuunP8zz/VlVVf3T99ddfm+e5eu+DtdbOr6VeYEMW1rGKU/X/wTlnxsfH3a233vq1O+644yf+4A/+4O6bb77ZvvnNb44n62acsvWhD32oJ4LX/6d/+qe/smfPnol64/kQgk8bc8FoL6wjK4QQq6ryqupVVTdt2jTxh3/4h78C9AO84x3veGaFFW+++Wbbo+5++7d/e+OWLVv+sSzLuTuN976qA8eF9RxeVVXFEMIcFg4cOKCf+tSn/vEd73jHRkgTw26++ebTJgUt733ve3vui/na17524+Tk5K1FUYR6V2oIwYcQQu+AYoy6YL2f3T6z9z6GtHzv91NTU+Hee++99QMf+MCNPVKixs7p55fefPPNVudJD+3evfvGycnJW7rdbvuYA61CCFUP4AvAftYEfbG+plUv0OutsbGx9n333XfLJz/5yRvnEQxyOlnlxwL2XIT6wAMPXN5ut9/b7XbvCSG0j/WpQgjee++rqgohhLgA8tMfvCGE6L2P3vtQ3339sa5lWZbtXbt23XPfffe993//7/99+Xym7KkC8lNp5uXWW2+111133Vy0evPNN+dveMMbrjbGXJ9l2dXARcDZxpjssbjKR2JKTramZD7j8nSzL0/l+/WO/0Tv8XTX27Tb7aosy51lWW4piuK23bt3f/ZFL3rRbUDZA/LnP/9584pXvCLwFE2QkqfpghpAjDFhflax3W6fDZztnLs0xnhJp9M5P8/zNXmeLxWRAWtt3/zWr3mjBx5zauyxCkeP9vNj0UsnAsWjvWbv+0cSR5//+0f6zPPnufTOwZFx0nqU4OV88cL52b5jz92JztOJNt6x34eQ5pj33qMoina3253x3h+sqmpXlmXbjDH3zczM3Lt58+ad3//9379z/nvFGC2gTwcN9/8BHR3RMbWCQP0AAAAASUVORK5CYII=">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BleMessenger — скачать мессенджер</title>
+<title>BleTalk — скачать мессенджер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf6ff;--bg2:#efe6fd;--tx:#1a1030;--mut:#6a5c8c;--card:#fff;--bd:#e0d3f5;--a:#7a3fe0;--b:#e6a100;--on:#fff;--out:#efe3ff;--in:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -142,7 +652,7 @@ textarea.fld{min-height:110px;resize:vertical}
 .spec b{color:var(--tx);text-align:right}
 #lang{font-weight:700;font-size:.85rem}
 #fsearch{margin:6px 0 18px}
-.mark{background:url(data:image/png;base64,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) center/contain no-repeat;animation:none;color:transparent;font-size:0;border-radius:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.mark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAA25klEQVR42u29d7hcV3X3/1l773POzG26RZLVLKu4925TbYppJhhC7LwJSUiIU0l5fpDyPmmyScjz/PISEt6EkkBCCCEQwy+YFgzEYDtg427jJslWt6R7pavb75Rz9t7r98eZubqSJWM1JGHt55nnzsydOefMWWuv9V1dOMR1yy232Ouvv15FJLbfu/7665e/7W1vu+zCCy+8ZMmSJecaY5YBC4CeNE2dtRYAEWl9Q2g/VW29I/s/Z/sze727j/ek9Xmdda72632fS1Va7+ke1zb7nHtf6+5zC6D7PB9AjJE8z4kxoqp472ce7e+oqjfGTExPTw8+8cQTGx977LHHReTBRx555P7Pf/7zG9rHXLVqlTnnnHPkhhtuCIdCPznYL65atcrcdNNNKq079a53veuM66677rrTTz/9mmq1eum8efN6Ozo6ONbXvplDjpnrK4qCzZs3s2nTprFms/nApk2bvpUkyZduvPHGNW0aqqrM3oBHlAG03CIzJ/zCF77w+hUrVvzqwMDAG5cuXVrda0vGGKMYY+T5z6f8+Cw5YAZ8zhFENMaIMUZbN8e0D7x9+3Z+8IMf1K21X+/p6fnHK6644hv72pBHZN1yyy22/fzmm2++6vHHH7+tVqvprFV470MIIeoBraiq4cfgcYA/+4XenRi1dU+DqhaqqsPDw3rPPfforbfeetvatWuvmsVQ9ogS/9d//dfnf+pTn/rIhg0bZq4vhOCP2K8/sZ7DDK177VU1jo+P61133aWbN2/+iKrOP+xMoKrSJv4nP/nJq2+//fa19XpdVTV4733rgk6so8AIIQRVVV+v18Ojjz6qDz744FpVvbq9YbWNaA+F+C39w/ve97733nvvvb4t6lsnP7GODYmgqlps3rxZH3jgAT85OfneNi74YUzgno/4IiLGmPi5z33u/5xyyim/d/nll2uMMYqIM8ZwYh0DkFNmTF138sknx46ODrNp06YPFEWxIE3T3wdMy7LRA9r5q1atMtZahoaGPvrIoz9o7/p4QuQfu6sllePw8HDxwAMP6Ojo6EdbvoX9SgLZDwNYEQnDIyN/vWb12vecf965vrOzw+3pvDmxjsXVMh/ZtGmTHxsbcxdccMEHReS9bZru/XmzP+Kr6ns2b9r8npMWnOS7ujpPEP84WcYYYoyccsoprru7269Zs+Y9qvqeFk3t80oAVTUiElX16gcffPBb1WqHnH32WSbEKPaEzj+uVggBa60+9NBDsaenR0899dRrROSONo2fIwFUVW666SZUdWBoaOgTIO7ss8+SE8Q/fiWBqsp5550nw8PDbmRk5BOqOtCisezX0RNC+Ojjjz+uU1NTxV5mxol1nJqI9Xq9uPPOO3V8fPyje3t03SzRH1T1pRs3brwxhBA6OzttS4yc2E7HsYkYY6RSqdju7u6wffv2G1X10yJyd1sVmL2cPjfv3LnTLVmyBEBO2Po/Nn4CWbJkCfV63QE3z8Z+poX6I/Dq0dHR14yOjsb+/n4bYzyB+n9MGEBV6evrs6Ojo3F6evo1qvrqFti3ht2x2HdPTEzISQtO0hO37VhYutfjEI6kinOO3r4+3bJliwDvbv/LiEhsNBqnAW94Zt06Fi9eYtso8sQ6qnt3r8ehWQQAJy892W55dgvAGxraOG0GA2RZ9lagaqwJcwcG9pmkcGId3yuqMrd/gKLM16hmZG9tYwAB3jA4NKh9fX27pc+JdbRJNvNQDa3nh6JQSqIuXXIyg4ODCrxBVcU0Go1TgEuGdw7LwgULTsj9o635tUwqRRUllg+JMwQ82N1ppK0GlprNmzcLcAlwiqlUKlfEGHs2b96sc3rmlDaDOYH+jyygi3sRUlsE1lLjK6AGFKJCwKBqUPVEilnMcGCIAiBLU9m6dasWRdEDXOGAi40xkiRJMMac8PocMUC3/9faYgrFEKVkDSFgJWCJmDa/WKH03elBA0NjDPPnz49JkljgYgecC7B06VJxzp2g1RGTALKf5xEwEB0IGAEkIjTBjxL9LryfJI8JHZ1nYGwPSjho68AYQ1dXV/uL5zpgGUBnZ6eccPwciRX2qbeVlp4XxSBlWE4L0Al8sZPQ3In1oximCH4KdQOILAcVkFAyDfagGCDLMmllCS1zlBU79Pb2nqDVYdP1pqwakjapAxGD0VK0RzEYDCIBoYHGMUI+TGiOEMMuiNM4bWKkibF1xHtsMg8xDo2UauCAN2vJhCJCtVolhIBzboEDutsS4AQBDwP9ERBFpGW+RYO0ZHvEYCXHMkksJgnFID4fJBSjGD+FszUcBUYSRDIwDUJzJzFUsNLJ7hROdygXiHO2TetuByRt8+OECjgMYE9BJYIqEcGIIKaJ00miH6fIhwiN7cR8EBN34WyBE8E6g5hSrKuCmiahGMfEKSRWsK7FAG0zQTkIKdCiendP2zuYzLCSiJxggEMVAKJECSimRPA6ToxD5LVNxOltSGMHxBGwkYoFIxEhRcUSEdAMwZZqorELwgiiHnQhYnoAVxavSkQ4OJeNCPT2zkFafoETsP8win8lIqIYIs2JNYTJ7yJ+AxLGSESxkiLOt4qIK6AJQSKiUgJBFJEGsTmONsdwtk7UQBSHuC4U08rh0kMID8hMdTTsmRJ2HMYAlMMZNTu06wigobwKbWBMoPCTWD9CVSawtglAFIOKa9n8ihFFFEQVaBKKUfLmDozWIZQJHWoTsF0l4fCIHowJ2K7x2fN7x7kEOIZUlgiCa6nnKmnXGaQdFZq77mZ6/AdUmcZIDiqlVw8tbX5tu/6KEhg2d+F0CkNsfdZiXTdiqq1+BHoofqAZdf9jwgCHBNcP8H/yQ5mxLL4JgCXQAWYlybw5UFlCY/i7JLIDMJgIInHG3St4iNMU08/i4iTOKBoFNRBCH8b1A1kLZMphZfzjGgTqjCdtlm8tmpaTZU/ayR7f2/0d3Zu8+7wH2vp/eaC9O4uomr3unceQoFgic8m6L8MnBc2h26n4GmIsRqS1kS3EGkV9G87vxImHIkPUQhKJ0eKSOShpyTCHOU/DzcYAe4uHY3PXziZbs9SHaogEolrEBizpD9mrZj/7Wp+DLRQhYls+nXJngkeIqEjrWKFlvglCgoifwWmCgNZpjg9hQhMjESQpvXgxghQ0prYgxRCJqaNqkWiJEiFGVCtY14MgqJQ+Bd1HG5qDlXru+BXivvU3IcQCY8GZhOZkk6Gt22k2mhgTEQFjA8aUIVGxHowvX5tQgjALGI9IXtrtkmNsjphYvk6qmKSKcX1YMw9IUbWoupKG4gFfulRUQQwRRTXHminqu76HHX+QLGkSbNoCfQFjm/ipzUjzWZyttYSZAxWiBGxwRNuNJL2gchgEfxs8/FhgAEFJKKKSuIwwVnDnF+9m7Xc3k09MkUhBlgXSSsBVGqSZxyURV2lgk5wkjSRpTpp5kjRgs5wk9SQukmY5SaVBmnhcGpDEoEknWllG0nkatnMZSbYY4+Zi7AAxlgS3LSdNbN1ga6Zojn2PfOT7dNlaKSgkoAhGpvHT2wn1Z0lMA4KfcQ1DA6uGQJXoepCkF2U3AxyqlJ799eMSA7Tt2BhzUlJGV0/w2b/6BiNrx5nT0Ul3VzeVSo51dRITSS2krolLcqwFZx2JDSROsBJJxJOaJonJSZwnsU0cNVLJSSQvgzQeqG+nKNYS6gNIdhK243Q0OxdTOQORntYGM6CKkRrNqdXUhu6hwwxDDETJkAjWFPjaDorpLWRmGokRwZaOJKMIipiCImaYZB4iva2YoRwW2am6m4mOXxWgCjjyCc+n3vdVxlfDgnmLcEkToUmQgmgDkgQwTRBfgm4jYA0qCpoQUVAH0aDRot6jxqBGMd4gTjDicKnDJN04kxJCEz+xk20bh8grdVZcfAaxDPe0qnOnKGpPUdt6O2kcA3EEEtAEI4HQmKQxuYPMNCGWEUEkn0H5KqVfIKjBZnOBKkbliFi97vjR+TIj+EXAB8FZxzc/dy9bH5nk5HnLyEMN45ooAZNk2EoFdU0wpdPFawGxChogKjFGbPCIDeBzMB5MTgweDdN4GkSaIODHlbxIqdUieV7gxDOV9nDaVZdiqCChoDCCMZFQW8PUxm+SxWdJLYRgCUZIDUieMz26FaGJmrQVIIooOVgQEpBINI5oK9is/4h6PNzxo/H3FGHWOmqjDb7/1SfoyfoJAWwCnoAkHQyNjLP1me1MN2qIQjWxOAPOClVryBJH5oTUOpLUkmUplY5ApaMgSQuSSkKS5pikiWqBYkiNJU09aaelSCLLXnYNXf1nE0KKkYCVBtp4htGNt5MVm0gsxGBREawBigaTw0OYEEmcgxDApEyTYKonEXwNa3ZS1QAxgO3FuoVEEigdwYflTh6fjqAZ75cQo2ItbHhsC1NbA/NMBzEqRgTSCmu27+QH6zfgxVF1HWSSUrMpVZORGkuwjqZNqCQJiYE0gWYl0OwoaFQbpFlBUm2SVgrSak6SFbhUEVvgXIOJZs780y/mpNNeR4hdqDGINND6M0ys+xJJsYnUNcBXUZtiJGLyJmM7tmFjDWsjeCU6YarI8P2XMPfMt9MY2cD0ls+SxWGiKcAMkKTziGjLyfRixwAKOqtv644NE8R6FdOdoZKTpIbtk6M8tGYNpnMOHa6LqqRUnCUzCRXjyJKExBoSk5JZS+oMlVRLa6AKaSWQJOBSxTlBTEBMAaagsE0m8sDCcy7mjJddR7S9mBgQaeAbG9i19jZc/ixpAtEnRDFYFPKC0eEhtGhik0geA4lUmM4z8u7zWHjGuyA9l44FFwOGifVfwMVBoj0JTTqBgFHz4sYAZag9lligxb1b140ikhEVrEQkMWzeMkh0ltQKqUbyxiQNhSwxVBJDxSd0mAqZcwRrKRwUMZIRSVHyWJp+qTbpACoGTJoQgzJVDyy95Aoueu2biEm1/J6pUUxtZPCZ26k2N5E4hw8pRgRjFFPkjO3YQSgapLaU7GISpmMH9ep8Fp79Dkx6LhozCumiY8F1qBF2rb6VDlmMkSpB7R5m4OGMnbjjSQPQtrCNQ2uRHRvGyJwpnSRiqBUNputNKkmVKpboI8vP72Ll2YuIeBJjSMTixJI4g7UGsVKag65UK9YpSCBqg+bYLuq1USabNcQYzrvqas65+lX4FuhLbIPm2DPsWH0bLm4nEUUKh9rSepDcs2twJyEvSp0vBWhGXlimKstYfOH1pF0XEUKGMQYrSqCLzvlvolFU8dqPkpbmn5TexsNDfD0+HUFC2c3bCEzsqjGydZrEzkVjxDpDrVGQF0KSJKQ2oVaf5Lp3Xs2rrr/8oM7np3MmRofZsvFpegfmcMpZ5xCCRQWczanveozB1XeQxm04BxozvAGHIzZyRrYPEXwgMQn4BkEcU8FSz5ay/NJfpDLnYmJMsaYV41HBkIF2MbDoOqJGVBPMEWz/e5xZAaYFYGD75l00dim9khAJqCj1RoFGS2ocRi2VauCkpX3EqATvUVv67kX3ivm0EyRaBxekdMh0Wvo7F9K/ZBEQKUKONYZEmoxsuY/htXfQzThJ6okhIcYEZyy+VrBrcCcSIi4xoJ6IYTpUaKTzWH75DVT6LqKhVVIJrZiDbV2DRbWLKAImbxWJCC0b8UWMAfYSXoMbRwh1i+tM8NJAjNBsFGQiJFYQb5kzr5fFJ88vA2hJSeR9RgDVzAoyxVZmT5k5E7RAiISoWAdGhxl88l4mNt9Lh62TIGhRJVqDtY5i2rNjcAirSuIsIZSiu+Etje4FrLziBjrmXkqMCakJbadxS8PHMuBobCsfwAKu5SjSmSDW4QzcueOT/LDtmVES6SzzXKQESbVGkyRxpCbFB2XJKX30DHSjCkbS/R9NtIUvZg2JaLueJCFqwDmPbw6z8Qe30xh8kp7UY9XjjUU1JRPH9MQ0u3aOYiMY54hFILUVagUUPYs57WVvJ5t7LiF2YsWCltVApdSZxZICooZ2wpbOUgGHI2vruE0I0VaIVX1k+8YRElMhasBgCEEpQiBxGanpoIhjnLJyAMkMPnicdc+DhfdKstBWgic5ohFrIrUdq9n8+J3o1DZ60hwJgWhKN3FiKowPjTMxOoYRizGWmEesrTCSB8y8ZZz+quvJek7FR4sV22K1vVO0ZD9PD28SyOxQ8vHFAC0v1tTOGqObp0ldF4EyqNMsCmKE1FZwpCRpZPk5i1pfLMV5mc8hz2GqMhlTZr2OxAiYgKXG8NrHGXziu1R0jCyBmANkiHM4UnYNjlMbrZHYDIwnGkVdhfFGJFtyBme8+u24jqX46GYq+56HG58n9vGijgUEiIJYYfuWERojhj5riBLAGBrNOgik1iFqqVYsC1fOnwl/CruZYH9qpZ3cqao4Y8gndvD0o/cwsWUtXUkDsY7CCypVrKsi3rNtaCf5VIPMWbxqK2ZnGGsY5p5xCWe94lpMNkCIpswBJCJidmcVHQ1AfbypANWyfDqoYjBsXrOTUBNstyVqQDWQFzlJkmKtgI90DmQsXDT3+b3KMx6msnwraCydN6IMb3qK9Q/chR0bpqujDNFGbxFjSFyVfLJgeOcwsQgkNqUZCqyDUKRMR1h2+atZceXrKKSbEMFJyXwB04J8L6zI+/l2/uEAg+5Y3vO7EVFsmW5lmtazT2wvMbOCEUeuTRq5x9iEVBJUA/1LOuke6ERDC9GzjxSqNqbQQNSAtSn51E7WP/x9djzzJB3i6UgNMXq0cKQ2xUTH+M46Y6OTWLGIWHwQEmPIa02aHd2cdc2bWXjWpfhosBSo8fgoJFrBtnsvyPN79o5kiv5xiwGsscRmZOuGYRJXJWpErJL7AgEy46iYlJpOcPJpC5GqIYRYpoLNBlUte1+JhFBgnMEqbH38ITY+eDc6PUxn1WE14APEYEizDnwujOwcpVlrkJiUYCLWFBgJjNWVbP5yLrn2rfQsPhMfAtbm5LXNDA7tZPHS8yir8I6tW358MIAqUSPWOEYHx9m5eYLutA+VSIyeerOONYYUS4IjmDpLTp8/Y+KJ7Cn4AxGNYI3gnGV022aevud+xjc8Q3cWcB2mDNUCalKszZgaLZjcNUEISmKrBA+JWDzKiOScdMHlnP/qN5J1DlD4SOKU+uQzPPb9rzFvyfk4WyGGUNYOHIGd/CLwA0RiVLY9u4N8POCyFBGl4XN89KVvXy1iHGlXyrylfTPMo22bXsGHMiHUGkdtfIJnHvw+Wx99mKRZ0F11ZY5vDkYEm6b4XJkcm2Z6sokVhzhLEQPWwXSjQejq4qzXvIZTL72SqIIPTRKn7Nh8P5se/ApYWHLKmahmiPH8sKqOAxH9LwJHUCzLrVQIEVInbF89gm866LQ0fYPpxjg4cLZCZivUaw2SxYGTly8AijINOwpBlWikjNbVmjz90KOse+ABivERejszXGbx0SNqcSQ4kzExPM34yDgaFWtTEIMJihcYbdTpO3U5L7v2zcxZsIy8KHAJJBRsuP8bDD3xHaxtMP/sy0k6BvABrLX7JP+h6vsXJgmOt7RwFaLaMu2aSOoqPPqdNXzj3++lq3MODT/CRKOJSy2ZseR5zlTcyZIzu3jdjVfRuaBKHnJEwBGxNkGKwPpHH2f1PQ/QHNxJj3N0ZZ2ojxRBsTbDuYyiruwcmaA+XSczFcS16gOsMF2vUVQTznzVazjv6ldg0pS8aJImKY3xLay+87+ob32Qgc4GtbSPuSdfjJIBAdEyO+joAutjsjZQn+uZ04D3BS6tYArL5//2m3z5n+6jU+fRYVKmmjU0gVqzRl0aLD2vn1e+/UqueP15ZH0p9TCNWEuFCtQj6x5+ijX3P0p9204yCcxJqtio+BxIHNZV0aZjZKhObbJBFIczcyCAxEidJjVTY94ZK7joja/ipOUrKUIkEEkTy461D7Pmzq/gpp6lt7dB00/TvfxiuuatJMSEsho7YtQe1ZJG1T2Z4KgzwO5S5d1MEDUSioI0S9k1OMLH/uyLPPjfW5nbfRKqCSP5GPW8hnGTnHvJQl73jtdx0WvOwlWFPERCLKjaTmK94OlH1vDkXY8wtmUHFZPQk3aBy8m9Yo3F2ISYQ21Xg4mxcQiG1FWxVnFRUaOMNiagN+G8172BC696CaSWepFTTTKK+iSP3HU7239wL3OSOp0VSwyBaIUksyAe1CMkrWSWI0P/Fw4IlcnJabq6OjHGHF0GaLtCSg+dli5bAkXuybIqT923kb/6/U8xudUwb2Ax49PTjE9swVVqnHXJEt7282/lijeej0kMTZ8jBaRJip/2PHHvUzzx3acY37KTLixzsl7UQa4RG1KcS8Ab6tMFk2OT+IbH2AxjBB8jIoFa0aCRFCy6eCVXvPlq5i5dSNPXMcFTTaoMrV/Hg9/8Mjq4hYEuR5IC1mOwdFjH6MaHyfoXc9KpryGEpOzfL9ouNDtKS5iamqKjo3r0GaAdAlXKrhqKEH1BlnVwx5fu4wN/8jniRD+9c+bw9LY1FFLnyqtX8vZfuprLX34+JjPkvo5VJXMdNEdzHr/3cR779lNMbJ6k6hy91T6sBELRxBqDcQ7xjukJZXKiQWjkWJdhbNYKAgXqeU4zTDL3rAW87C2vYMWFp6MCRZGTJRXII3d/+W6eue9e+io5C3rnoXEX6hVry7JvEejWSYae+CYdvfPonns5hGwfmb3xwIICh3C32yFva3cXs4q2IOjR6RGkqEaQMpqnwZOkKf/xsW/y0f/3a1RcP/V6janmIJe+fAXv/M2f4KWvvRgEGnkTmyiJVJjaXuOxO1bzxN2rmdg0TpfpoTPrxLpY7kgLNrEIlnrDU5/2FM2AFcFZj5gCSYU81pjyE/Qt7ufCN1/CBVdfjMksXj3EiCXhyYfX8sUP38H0WsecTiXtmmLegoJlpwT65zSIDJFlDZxr4Cp1vCnw8y9i5UtuxNiToVXgOZsBVA8PA7wQ+qkqIyO76O3tw1p7tKqDdebHiygxFmiMJGmFj73/8/zrh+/CmArbJ9Zz5kUL+OXfupHXvumlmNTi8wLjHJU0Y3rrFN+77T4e/vo64g7o6+hibtaFovgi4lFSW6VowOSop9EIxCAkYkklKws/8eR5jdr0KB0rMl76hqu54OoLqc7pIBAposdhypo/CUQiC0+Zz4atI+za4XBj89mycYhnnhrjksu6OfWcXiJbkVYSb3fimZpYy8TgI/QtWUyMtuwN0EpxP1zEPzAaymyvaCsA2poQ8qNhgDjLwxeIqjiT8aGb/41/+r/fRAksXJbxrt96Oz/5jmtIs5S80cRmBisJ41sneOjLa3j46xuZ2u6Zk/XSmSVleVWmGAdYIUbImwXTkw2IDmeTMtXbBhIxNP0U04zTdXLCZW8+n4uuuYCsLyNQoCHgTEqrgyMQCRqxJgFg8xNb+Y+/vp1135+gv7qIZjFCjY284lWRl7yiScwHqaSepDKFuIKi/3wWXPJbGLNkpjOw7Kdty5GUBKrKrl276OsrJcCPkAF0j6faKqkuCiVNOvjb9/0L/+fPP8vCBUv4yZ+/lF/5nZ9i3oJ5FKGOBINLMyYGp/jufz7FQ1/ZRL4t0FuZSyVJUSmItom4SMU6Gr5BI8/xecRHwVghkwrOOMQGpvKcuozSf5rl8jecw0WvPZuO+Z2Ab8UOktIyEZlp4dLGqQEPUbDO0Rxv8uE/+BxP/XeNnu75NGSMeuNxbvjZCueeN4LoTlySk1YmaLh+es//Dar9VxGjmSnOELFHlQHcj1rnz+i9WBCikCYdfOjPP8P7V32CN7/1lfzuH/08F152FjF6msUkWdJNYzTnji89wD3/+TiTGw39biGdmUU0kudNTGrwhSPmkcmiQSN6wGHF4RBSIiE0mWiMENNpFp7Xx+veciXnveo0su4UVY8PdYxJsDbhuZk50mIIsCSoQJ4XZHMS3vVnP8mfPv1JJgcnsYnF6yJuu20dS0/tpLdrF1bKgJGVcYrJ9VT7LwfpbKV8HSX/aoxHzw9Qtm/xhKaQVKt8+AOf4e/+9h/5wEfeyzt/7SfAKLVGg45KhSx2c/cXHuHbn3mc0bXQY05iILNojDS8YlyZV5fXGvhQENSjrsBah7SIljfqjNd2YefmrLxqMVdeeyVnvGQFLkuIFPiQl+aQTfchjnU/ulNJk4Rm0aB3cTdv/LmL+Ze/vJM+swRr5/Ds9oRHf+B53TW9eD+M2Ehipynqm9A4VjKA2d1q5sUVDVQlhEhS7eAzn/gCX/7SV/jyd/6Js88/lbw5jTGGjkqV9Y9s4j//7jus/26dPjOXudUqISoNbRCtUERLaNSQmBMRrDUYK1hTQTVSa45RD+P0Lkm5/HUruOLaC1hy1gIg4oPifcAYiyW2wNhM85UZc2m2JJ3JR2xrBlXEOlSbXPm687j1k3fT2FEnmoiXfh57ahOvfk2GNQFHgpU608UEGmLZBKSdBTzDWHrExf+PRAI8HxJVLSN61lX5zre/y9p1a7n1G5+k2lGlXqtR7ehkeleDz/3jbXzv/3sKM9nJQHUhQWFSc5wIzRApCo9GDyZgbKtvjlgEZXxiAm9rLDirg2t+4lKuuOZ8epd0A+BjIPicLHWAI8SibM8qoDGgIhgxRPWtPML22DXKNC6EGMMMVkpan+1f0M28pf2s2zpBpdoJpsLgUKA+ndLfbbFaK/sThOlWYopp9f856G6vh0yjNp3ckSD+bJ/znm5ewRjDxOgERpRVf/kHoErhG1Q7Onjov5/ksx+4nZ1rA/0dC3CZpRFzsI4iBnzeJLbumhHFAlGbOFJCUPJ0J2dd08/LrnsF577sdJJOBxT43CNOAU+WVNj6zCCqypKV84hEiIoxKfWpGlMT6+ib24dL5xI0BQkYDTSmV2OcxWbLUCozadxRHdYZ5vT3UBQTpGnAiKE2KUzXcwb6y3QzawJOyxjHc/e7HlYayH46nbX/huBnXrsjrfFnp1yLWFSVjp6Eq171MvLck6aOogaf+Otb+ea/P0y3LqC/ewDVSE7ER08z94TWzjOmzKlTMaAWowlRhLoM8mt/8SYuetPZAAQKQlEgBmxiiDFgbYWvffp7/Ncn7mJuZz+v+ZmLeeU7LkMJjG4f4Ruf+g+63DaWnLuAs172ZtLOpWjIWffA15Ha7VS7lJ5l19I5/2UEndMy4lpJJsETpMDbhCIGJOZ4EsSUDKCiZYPmo9qFp9z5ReFn8Ic53CJlT320b4YwNqXRnCZNU7as3cEfvfPv+PrHH6bXLiNzPTR8k+nQYLQ5wWhjgnqsEUxeZgDhCbRm52iBRqg3Az2LOjn3Zaei6il8HTSW/gBTVhVbK/h6wRc/fSc6PJd013zu++qTTAxPIsbxg3ueZPDhIeZMDLDrqUGGNq9HjKE+nrPhgTVUdjZIh4cZ3/wUaL7bOkCIeWB4xzjRehqxoOk9JitIK+V8AJFyRgA2BXGzcMbRWcbYQ8sJfOEJDEJ7YMKMyIyR4KGSdXPXlx/gYzd9hWKkg4HeRUSf05Scps9pFjmI4GyrbEqFKK2OfSIQywiC2EBR1Jm3uB/X4VAfSWwFCK1pW4KoJUSPSx2Lls/h/seeZqq2gzPP6CetlhVDcwZ62T4ceEI91SUJp5leVJWss5NgFvPk2p10z+tgYO5CkF6Mlq3qjM0YGRpn65YJxJW7P8ZIV6fSUfHgG5AIUQVjKxgp1VWZHCpHgfiG/v6+mWGS7siJ/fZz3yKeEEOOqpKmHXzm/97Gv33wTgbShczprNLUSJAajUaDoGV1r5gSsTubtGZulG3STatnVkBIMORxgqWnrUQSIQ85qSk7bYraVmCmHNagKL+76uf43KL/oj7Z5O3vfC2V7pQYci586Tk0f/enePqhpznr0qWcfOqFxBhwFcNlP/EmHr+7QmVuwpJzL0M1RdRQxEDq4LH71zK0fZzezrl4n+PDNAP9SndHJMYAEvCkSGUAsRUkHF4X8IGurq6ug5cAP3z3t8GfoPiyDy4J0YdyHF2e8Td/8m987dMPsqDrNMQIk2GMwkeawWONIxGo1cepyxi9PfOIuUPFI1p60IKUvnklJ4aMIJ6Fp88DBEfZc39WmV3J+WIJMTCwaA7vXvWzswIxHrFCpOCKt1zIFW+5sNTp0bfMPUP/yfN55U//TMtsC8QYUDEoFvXK1/79e7ho8bEg4CnYwZlnplSSKYo8Ym2g0G4qXWcAneyucj4yUuCHBfZm//+Iu6MiCT54rImEacv7fuef+cqnH6G/ZxG51qn5GhP1BjVfoDZlvDnB4OQG5pze4A8+9HauveFCJqaGMOKIqsQW3tBWMUcRG7iOwOLT5v3QoKox5Y2PPhJ8IERtDWsAtZYiFoQYWvkArVJykdJ89QXRg2qCSkIznyJzjv++9fvc+711VDt6yH1BPTSY0zfJJRfOIxS7SG1B0ARNTibrPhXVastJJRwL3c4PWAK0y6af/zO7vScaBSsJjcnAze/+GPfcvon5PaeQ502asUYRc1ya0mg0GK9v5swL5vKzv3Q9r772Cjp7qvzFt/+h9PC1pmcKimgEBeOUet6kZ1HCopMHSukjst8dMPOebdv17WMajCpWzIy/YsZoarVoFVtKnaAFvghUs27WP/Ysf//+L5LYAfKYEyXQqG/npZdbli30qG9CFXLNMD1nYrNFBEJL/x454h9IPMcd7AmenwnaplEAscQcbv6dj/G9b2xh4fwFNPNJpvIm0YC6yK7RTSxaWuVXf/0tvO0dr6HaWUUpaNRynl69HeeqRC3Krty0x6WUHcFzH5m7eC6V3owQyrq7ciLbc4vvZpIgWt6/mSFPxJnJnTrDwTJTKNqa5NoCkkqWVll9/wbe/55/obarSpJkFHGKKIGerp28+fXLSGUdagpUOvAyn86+C1EZwERzTI05OOxWQOlQLdDoiNHgxPDnf/gR7vyvJ1g0cDbT+TS1fBqxCePTw9jKJNff+Apu/J23MX/RADHm+KKJSxJGhoYZ3DqBTU4iV48tfailLhaDU0fTT7P01BWlj0GKGXStGkCEqK0ULC1TslUiBkGjJ2rEmATE7maKlpNWZxhm9261OIafHeVr//Ydvvjp71PUErIkpRlyxCn16fW84/oFnHVapGgMU6kGQkwxc84i7T2fENstHo4uBxyx4tC2jzwGQ4hN0rTCh953C7d+9hEW9i5nfHoMb0s7eaq+jcuuOoXf/t+/wUVXnFO6bvIa1lmMKW/8xg1bmZpo0N9piVpgiERRUFOymcnxSZOlKxfgvcc3c9SUM/UkxjKBIzVgEmyrCUTZVj7gJMGalKJRgMbWowz9IoAXYlC8j4xNTLF53XYevmsj37v9EYY2T1OtDiBpoBlyQgK1yfW8/ArHW67tJtaeIHOGqCm5WUTXgpeidm5Z3Wy0HPx0PEuA3bX0utd7EdWIzy1ZtcKXP3sn//LhO+jvW85krYFYZao+TqWnzu//yU/yC7/+ZhChCDWsUPbTmRWsWPfUVhrNgHaVxw0SMdpyvoiCd/RUF3Lrxx/hq5+5H1WDMSDWEvKceStT/vBvfhnNhEgoO4D4iHMpzZHI1z7xHVY/8CyWjOjL80Ypp3ajkbzpmW7kTE3VmZps0mwETNJNT1cvefCtzwfGp9bzkosLfuUXV5LqEyRMgrFMRUO24OUkA1fiYwV3rIQAD1c08Llgo3T0ZJWEJx9ex1/96WeY0zGfoqjhTWR0YgsXX3kKqz7wXs44ZzkxNlA1OJuVwA5T5gi2ZgGsfapFHC2IUcsU6xYyL/vnF0hQRjYrognOGKzxiIPp6QZzF6QkqSNEX8LHILikwranhviXm7/G8KPQZftKlE8kYMpyc6BpAkUIBDUoXXSYDNfRoOGFEHPQBo3mMLitXPfaXm54yyI60/VoaCJpyqQX4rwzmHvKNXjmtqZ/F6hJjrgCOJD8zkNUAXu6NEvmtjTqTW76g49TTHfR0ZUyOjXGWH0n7/jlV/IHN/0CHd1VirzAOYcxbb3e7oFnEBOJ3rNx/RAuyYgaiaqIyoykERE8CVEjSWpw4rCiGFJckkBjmmVnLS4BaxERK9gk5d5vPMZ//uUdFMMdzOlYQCFFWSyqQkQptPTaFVgKq2UQSgsKX5B7S81PkPtdVCs1zjgj57WvWsGFZ4LV9YifxjhDzQtxzlLmn/rTkJyKqptp9fajcALvn/iHvVFkOfhIRcrZ9j7gkoyP/tVn+cH3Bzl58emMjG1D3RTv+5t38DO/9AZi8BRFkySdlXkje3KvMRk7B0fYtmUMm2SEqBjC7vbuKF4ilhyw+Njq7CFlz33jI14mWbRiXtm+3RqMd3z2g7dx+7+uYUAWU60YamGCqKBaEDXHq6cQj1eP10AeGzRj2TRSpE5W8fT3FqxYVuWcswc4dXFCJRknNLfisjoqkXpIkL6zWXTB2zGd56CxMlMHoGV66dGCfvuMPrqDtR9nDiplC3cfChKX8eTDz/BPH/4aA/3LGR7ZStfcSf76H36Py19xPnk+jXXgkgr7C4a3ccXGDdsYH52m01aIIc4IiHaKpqoSBNBYYgIU0YAaaEaDVCOLTunHGMPOLaP88599lbV37uKk3pMpotLImzgT6UgNWcWRdAhJ4jC2xCo4IHVleVnm6OrI6O2L9PVZ5nQrojso/BQacyoVJdeEsZDSffIFLD3/pyE9vfSBULb5O1ZnMrqDJz4zoV7VgBFLDIYPvv/f8HkXU8UIAws9H/v0+zj9/GXUm3VcahEp07X2JwfbN2r9mmdp1APdPRBDnJm11+4LXE7qmkEeBBVUIiKeqaJG7xLLmWevZM13N/DhP/oPpjZXmduzlEYxTSIVujs66eqwZFlBmikui6RZs2wHnyiSKrYquCyQpQHnclwacOqpT3lMEjEVJTdCI3QQuwZYcOYVLFjxGtRW8Xicut2b5EeU+XGg5zlkM1CBECPOpnzzy9/jnu8+jZFu5pzU4BOfv4kVpy/D54Esy1o72LA7FWr/a9P6IZxUsK4MAYmxreCrgJiZKtsSiVuMlMPgnElpFuOccsoivnXLfXzmA98k9X10ds8hL2p0ZxW6065WRqzHiUdolnVJsQmhgZoCEzwaasRYkHtPlBwbIdiCPCree2ikpAMLmHf6OSw+9UqyzlOI6hCNJO1uo63Oo8e8BDiYxAIwqDQxYsibOZ/8yFdpNi0LljT4+GdL4hdFgySt7FNyPIeVtEyaCCHwwH2PM1kbxxiHxLRs6kA5ls1IwCA4m1GtdOOJiAkYrVDESEdXJxtW13jq3juo2rmYLEPU0NvRQxWHESFDIPfk0sCaBpiASk609TIKGDzWe2IRKbTAEsjF4EyFZE4P3fP6mbt8OQuWn0baNR/oIEYpC0I05Wj5ew60wusgK4N2z9WLPuJcxn9/9S4e+v4aBhZ08+FP/m/OOHcZRZFjXbKPi5R9JowoEWMsk5M1lpzaRdeck8mSbkqnnmLUtDpreqpJyvQuyzOPT5O5DK8Rp4B6TBSmRyEz3WhhqKQV+rM5VBASFwmSsqM+SP9yYd6pFTSxOGewScQlHusC1kVcCi4TkqrQ1VOlc24fvSctoGfuXCpdPeV4FyzBl5lKRnbjIkUxLVezcuzOZJ4pDAmhDFK8MAYIZeMG49EiIaryc2/5M+7//qP88xf+jKteezl53iBJs5Zr1exTz+99LkXR2MoaTmSWaajMTi+LscCYhK/+6138xXu+wEDvMkSbGJJW23XBqSHTlP5KD92ukzSmpAkUWqOmw5x33Sm8/saX0LuopzXAUWYyfPYUVO3s4N1SS4GgEWlPKSl7u85yJB9lov4QGh5yl7C2OgtBcc5w/12P8j//czd/9v7f5KrXXk5RTOOSrNXHf/+2796MIEiZM0DEF2Ual+7u5dby55fDnsTAow+tLcO7GhAtGzCVo2MUoqGr0knqkrL+0Hm2N3bQuyzhf737Ks5/41mohLL3oC2DTGV8SXczQquFe9TYMnm1Fcq1ZasnKYGnip+JFqDH1/hd1wZS9Xqdzs7OF8xhIhB9mXjxr5/6Iq987QX86u/8FM28IEnSMimD3a1Y9QD0lhgpmylDC9wJiC3TsKRM+yBENm8awUgZKSz1BBgNgKGn2kVqHKhlslkntzu5+C1Ledu7X0X/kl689xjTDgGX3T1LG1P3VE/CzLh2NYa9xxLvTgstp4JzDIv752WA8fHxF8wAQBllc5bhHSOs2/QUH/v4X7dy+JgJyc4a73OAxuXsNip2twKRcqS6sYbJnTW2PzuCzQw+FLSn6hor9KTdVE0XEc/w1LMsOL3CL7z39Vz02jOJWpA3c5K05ZLdS1zuU3zKrF7e+7LpZ8q8jmXiK/vtEaSqrb72B3C4EDEu4a67vssv/vJPs2zFEnyR4xI3s+MPBPy8YBDams27ddsOhofHsLa/bBip4IzQn/TQkVQZqe0guDFe/Y6zuOG3X8eceT0UPkfE4ZIy6UOMfcHX9eO63MH8UFUw1hCCZ9HihZx//jn40MQ6Ows96UHpw+dGGPd0PUctZcKGDduYnG7Q32UITU/iLB3VCk4Tto+u5+Rzu3jne97GJdecW+IV38RZg6iWNQUIJ9YhOIJKHBC59LKLy4kcUoKwma4fh2PW9b5s2haDbN00ROHbHUQNnR0dNOvTNNyzvOXXLuVn3v1mOvuq+CLH2gRrsxLIic6Ue71YdvlhZ4CZjFLjZkq/RJK2L2c/jp5D1WAtc1IioKxduwWHxYnBZY5dE4OcfvYCfvNPf4GLX3kOMRZ4H7CJa00CaWf37FbrLz7C7zsaWADJgd0M2QsfCXti/cND/D0ST6T0PlprCYVn09ODdKTdNJoTuGrB/3r31fzSb7+lFWrOMbZ07uzrWl6cO3522D62723hgEljTL/u3UHwWMCtLRVQXqziNeDEMrJrmsGtu5hsTvKSq07jd//4Z7ngsjNRilLku3agKDI7p+/FLOr3YRIIMOmAQWNM/4FaAUeDgzVGMPDoDx5nx8R6/p+bfoV3/cbbcaml8E2McVgne/3G3b6IE+s5EnDQARtF5OyJiQmNMYq19phlANMqrMw6HB//97/g5a+4khAi3pdTO3SmHH3vlqgniL8XA7RvzkYDPA4wODiohyoFjnTMu8w5iLzi5Vfy8ldcSVE0EONxrnTLyl41APurWn6xr0aj0b4pjxvgoRijqqo55tWAlOVdMQZCCLjEHoXmlsf38t7z5JNPmhCCAg+ZsbGxe40xE/Pnz5eJiQk9lsFSGxCW9e2m9L1r6++J9UIZQLdt2yZ5nk8A95q+vr5NwIO9vb06NDQUD5UBfpSpT2WY+QTxD+T+N5vNuHLlSq1Wqw8Cm9rhq9uWLFkiY2NjP9KdvK/HC/0xIuz3ey9Gk++HNflsF9sMDw9TqVQEuE1kd7fCW6219TzPbZ7nM90jjgSBfxiHvtDPnVgHJnXbnxkZGbEDAwN14FYAo6pGRJ5O0/S2RYsWMTw8HE44TX48maTRaISiKOjq6rpNRJ5W1T0K1T/c39+vW7duleOZAV5Mpt8LlZTt+7Fu3TqpVquapumH24cwIhK0hNHf7u/vvx0wtVotHKoaOLGOrRVjDPV63axcufJ24NstyR/MLG7SNE1XpWnq161bB6CzW4r+uO2KF4Peb4M/EdFNmzbRaDR8T0/PKhGZEZGmdbB4yy23WBG5e/ny5Z8YGRmxeZ6H4/0GnQCS5X0IIYTp6Wl7+umnf0JE7m7ROsLuvGtuueUWAPP617/+nnq9/vbx8fG58+bNizFGOZ5v5I+jVXEgu98YE9evX2+bzea6lStX/izQfPe7360333wzsGdtoKqqiMguVb3x/vvv/9bOnTtl3rx57fd/bG7c8QoSD4QGZZW10cnJSd25c6e/7LLLbmzR1jxHBcw6QVRVKyJ3nHbaaX84NjZm6/V6eCGdwY5XqXAwvorjRZ1578Pq1avtsmXL/jBJkjtatN0D2Jl9nCzccssttr+//4PGmA9u2bLFAf6EZ+3oMedBIH5ExG/bts11d3d/cNGiRR9s6f3wQsWHrFq1yhhjeOCBBz76zDPPqKoWRVFEPbEOasUYn/M4Est7H1W1eOaZZ/Thhx/+qHMOVTW6n85Ubj9c2C4ZNJdeeulvfOtb35qqVqu/t2jRIg0hRGOMOYGwj5z+PtgVQojWWtm0aZNbs2bNB6699trfX7VqlQF0tt4/ECAhrQPwD//wD+995JFHfIvRiiPFwSfWga8Qgqpqoar60EMP+b//+79/L8CqVav2u/MPiHlvueUWC/DHf/zHVz/22GNrd583+BOMcHTVSgjBq2pQVb3vvvvWrlq16uqWWX9459GpqgVYsWLF/P/5n//5yPj4eJsLYusiTnDCj5D2s+/54OCgfvWrX/3IihUr5s8i/uFfLSQJwLe//e2rxsfHb9vrwopQyqN4QjIcfqJ770Nb1Kuq5nmuq1evvu1DH/rQVbNpdEDi/WBUQssxFAGGhoZe393d/avOuTcmSVKdZYqUvVlbZUKt4NIJ5PgCBW4rDqPGGGWvgYa1Wq2+a9eur2/YsOEfr7rqqm+0JHTbwXNAYO9gSsO0ZSW00eU3gG/s3LnzjM7OzuvSNL0GuNRa2zvb1fxCPFf7Q8qz/3c4p5wfroHZR2Dy+h4bJsZInudjeZ4/MDQ09K0nn3zyS29961vXtIH6TTfdJHs7eI6kBNgXNtDZF1Cv15dXKpXLvPeXqOq5IYRlzrkFItJjrXV7VwA/f0XwD+lOvp++xS+EoZ7vvHt/ZvYx93Wu2VVM7f+/kMkd7b9FUQCQ57kvimIixjjonNsYY3x8dHT0wW3btt1/1VVXbZj1XfP5z39ebrjhhkMK2v3/EzlutE0BXikAAAAASUVORK5CYII=) center/contain no-repeat;animation:none;color:transparent;font-size:0;border-radius:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .btn.pri{background:linear-gradient(135deg,#6a2fd0,#a55cf2);background-size:200% 200%}
 .av,.ring{background-image:linear-gradient(135deg,#6a2fd0,#a55cf2)}
 .ring{background-image:conic-gradient(#7a3fe0,#ffc933,#a55cf2,#7a3fe0)}
@@ -371,10 +881,10 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <div class="orn o2" style="--l:120px;--c1:#ffd25a;--c2:#c98f12;left:6.5vw;animation-delay:-2s" aria-hidden="true"><i></i></div>
 <div class="orn o3" style="--l:200px;--c1:#58a6ff;--c2:#1b4fb0;right:2.5vw;animation-delay:-1s" aria-hidden="true"><i></i></div>
 <div class="orn o4" style="--l:130px;--c1:#3ddc97;--c2:#12805a;right:7vw;animation-delay:-3s" aria-hidden="true"><i></i></div>
-<div class="ann" id="ann"><span>Идёт бета-тест BleMessenger. <a href="#beta" data-go="beta">Известные особенности</a></span><button class="x" id="annx" aria-label="Закрыть">×</button></div>
+<div class="ann" id="ann"><span>Идёт бета-тест BleTalk. <a href="#beta" data-go="beta">Известные особенности</a></span><button class="x" id="annx" aria-label="Закрыть">×</button></div>
 <div class="garland" id="garland" aria-hidden="true"></div>
 <header><div class="bar">
-<a class="logo" href="#home" data-go="home"><span class="mark" role="img" aria-label="BleMessenger"></span>BleMessenger<span class="bt">BETA</span><span class="bt v3">v3.0</span></a>
+<a class="logo" href="#home" data-go="home"><span class="mark" role="img" aria-label="BleTalk"></span>BleTalk<span class="bt">BETA</span><span class="bt v3">v19.2</span></a>
 <nav id="nav" aria-label="Разделы">
 <button data-go="home">Главная</button>
 <button data-go="download">Скачать мессенджер</button>
@@ -415,7 +925,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <div>
 <button class="pill" data-go="new"><i></i>🎄 С наступающим Новым годом! Смотрите новинки</button>
 <h1>Общайтесь легко, быстро и по-своему</h1>
-<p>BleMessenger — мессенджер, который мы делаем сами и развиваем вместе с вами. Скачайте его на Windows, Linux или Android за пару минут.</p>
+<p>BleTalk — мессенджер, который мы делаем сами и развиваем вместе с вами. Скачайте его на Windows, Linux или Android за пару минут.</p>
 <div class="btns">
 <button class="btn pri" data-go="download">Скачать мессенджер</button>
 <a class="btn" href="https://baseblemessenger.web.app/" target="_blank" rel="noopener">Открыть Web-версию</a>
@@ -423,13 +933,13 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 </div>
 </div>
 <div class="phone" aria-hidden="true">
-<div class="ph-top"><span class="mark" style="width:30px;height:30px"></span>BleMessenger<span class="dot" style="margin-left:auto"></span></div>
+<div class="ph-top"><span class="mark" style="width:30px;height:30px"></span>BleTalk<span class="dot" style="margin-left:auto"></span></div>
 <div class="chat" id="chat"></div>
 </div>
 </div>
 <div class="ny" id="nybox"><div><h3>🎄 До Нового года</h3><p id="nytxt" style="margin:0"></p></div><div class="cd" id="cd"><div class="tile"><b id="cd-d">0</b><span id="cl-d"></span></div><div class="tile"><b id="cd-h">00</b><span id="cl-h"></span></div><div class="tile"><b id="cd-m">00</b><span id="cl-m"></span></div><div class="tile"><b id="cd-s">00</b><span id="cl-s"></span></div></div></div>
 <div class="note"><span class="em">📦</span><div><h3>Пропали все медиа?</h3><p>Это дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день.</p><button class="btn" data-go="beta">Подробнее</button></div></div>
-<div class="note"><span class="em">💜</span><div><h3>Сбор на новый сервер</h3><p>Помогите BleMessenger расти: любая сумма приближает нас к цели.</p><button class="btn pri" data-go="donate">Поддержать</button></div></div>
+<div class="note"><span class="em">💜</span><div><h3>Сбор на новый сервер</h3><p>Помогите BleTalk расти: любая сумма приближает нас к цели.</p><button class="btn pri" data-go="donate">Поддержать</button></div></div>
 <div class="grid">
 <div class="card"><span class="em">⚡</span><h3>Быстрый</h3><p>Сообщения приходят мгновенно, а приложение запускается без ожидания.</p></div>
 <div class="card"><span class="em">🖥️</span><h3>Везде с вами</h3><p>Версии для Windows, Linux и Android — переписка всегда под рукой.</p></div>
@@ -441,11 +951,11 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <section class="page" id="download">
 <h1>Скачать мессенджер</h1>
 <p>Выберите свою систему. Мы подсветили ту, что подходит вашему устройству.</p>
-<p id="tot" hidden>Всего скачиваний: <b></b></p>
+<p id="tot" hidden="">Всего скачиваний: <b></b></p>
 <div class="os">
-<div class="card" data-os="windows"><span class="em">🪟</span><h3>Windows</h3><p>Установщик для Windows 10 и 11, версия 0.20.0</p><button class="btn pri" data-dl="windows">Скачать для Windows</button><small class="cnt" data-cnt="windows"></small></div>
+<div class="card" data-os="windows"><span class="em">🪟</span><h3>Windows</h3><p>Установщик BleTalk для Windows 10 и 11, версия 19.2</p><button class="btn pri" data-dl="windows">Скачать для Windows</button><small class="cnt" data-cnt="windows"></small></div>
 <div class="card" data-os="web"><span class="em">🌐</span><h3>Web</h3><p>Откройте мессенджер в браузере, без установки</p><a class="btn pri" href="https://baseblemessenger.web.app/" target="_blank" rel="noopener">Открыть Web-версию</a></div>
-<div class="card" data-os="linux"><span class="em">🐧</span><h3>Linux</h3><p>Сборка для популярных дистрибутивов</p><button class="btn pri" data-dl="linux">Скачать для Linux</button><small class="cnt" data-cnt="linux"></small></div>
+<div class="card" data-os="linux"><span class="em">🐧</span><h3>Linux</h3><p>AppImage для популярных дистрибутивов</p><button class="btn pri" data-dl="linux">Скачать для Linux</button><small class="cnt" data-cnt="linux"></small></div>
 <div class="card" data-os="android"><span class="em">🤖</span><h3>Android</h3><p>APK-файл для телефона и планшета</p><button class="btn pri" data-dl="apk">Скачать APK</button><small class="cnt" data-cnt="apk"></small></div>
 </div>
 <p>Не знаете, что делать после скачивания? <a href="#guide" data-go="guide" style="color:var(--a);font-weight:700">Откройте инструкцию</a>.</p>
@@ -463,27 +973,27 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <li><b>Скачайте файл.</b> На вкладке «Скачать мессенджер» нажмите «Скачать для Windows».</li>
 <li><b>Запустите установщик.</b> Откройте файл из папки «Загрузки». Если Windows покажет предупреждение, нажмите «Подробнее» и «Выполнить в любом случае».</li>
 <li><b>Следуйте подсказкам.</b> Выберите папку установки и дождитесь завершения.</li>
-<li><b>Войдите в BleMessenger.</b> Ярлык появится на рабочем столе.</li>
+<li><b>Войдите в BleTalk.</b> Ярлык появится на рабочем столе.</li>
 </ol></div>
 <div class="panel" id="p-linux"><ol class="steps">
 <li><b>Скачайте файл</b> кнопкой «Скачать для Linux» и откройте терминал в папке с ним.</li>
 <li><b>Разрешите запуск файла.</b> Имя файла может отличаться, подставьте своё.
-<div class="code"><code>chmod +x BleMessenger*</code><button data-copy="chmod +x BleMessenger*">Копировать</button></div></li>
+<div class="code"><code>chmod +x BleTalk*</code><button data-copy="chmod +x BleTalk*">Копировать</button></div></li>
 <li><b>Запустите мессенджер.</b>
-<div class="code"><code>./BleMessenger*</code><button data-copy="./BleMessenger*">Копировать</button></div></li>
+<div class="code"><code>./BleTalk*</code><button data-copy="./BleTalk*">Копировать</button></div></li>
 </ol></div>
 <div class="panel" id="p-android"><ol class="steps">
 <li><b>Скачайте APK</b> кнопкой «Скачать APK» прямо с телефона.</li>
 <li><b>Разрешите установку.</b> В настройках включите «Установка из неизвестных источников» для вашего браузера.</li>
 <li><b>Откройте файл.</b> Нажмите на скачанный APK в уведомлении или в папке «Загрузки» и выберите «Установить».</li>
-<li><b>Готово.</b> Запустите BleMessenger с главного экрана.</li>
+<li><b>Готово.</b> Запустите BleTalk с главного экрана.</li>
 </ol></div>
 <p style="margin-top:32px">Остались вопросы? Загляните в <a href="#faq" data-go="faq" style="color:var(--a);font-weight:700">раздел «Вопросы и ответы»</a>.</p>
 </section>
 
 <section class="page" id="specs">
 <h1>Системные требования</h1>
-<p>Что нужно, чтобы BleMessenger работал стабильно на вашем устройстве.</p>
+<p>Что нужно, чтобы BleTalk работал стабильно на вашем устройстве.</p>
 <div class="os">
 <div class="card"><span class="em">🪟</span><h3>Windows</h3><ul class="spec"><li><span>Система</span><b>Windows 10 или новее</b></li><li><span>Память</span><b>от 4 ГБ</b></li><li><span>Место</span><b>около 300 МБ</b></li><li><span>Сеть</span><b>Нужен интернет</b></li></ul></div>
 <div class="card"><span class="em">🐧</span><h3>Linux</h3><ul class="spec"><li><span>Система</span><b>Linux, 64-бит</b></li><li><span>Память</span><b>от 4 ГБ</b></li><li><span>Место</span><b>около 300 МБ</b></li><li><span>Сеть</span><b>Нужен интернет</b></li></ul></div>
@@ -505,7 +1015,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <details><summary>Можно ли пользоваться без установки?</summary><p>Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.</p></details>
 <details><summary>Как узнавать о новых версиях?</summary><p>Подпишитесь на наш Telegram-канал и YouTube.</p></details>
 </div>
-<p id="fnone" hidden>Ничего не найдено</p>
+<p id="fnone" hidden="">Ничего не найдено</p>
 </section>
 
 <section class="page" id="community">
@@ -515,7 +1025,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <a class="card lcard" href="https://t.me/BleRUBDC" target="_blank" rel="noopener"><span class="em">✈️</span><h3>Telegram-канал</h3><p>Главные новости и обновления</p><small>t.me/BleRUBDC</small></a>
 <a class="card lcard" href="https://t.me/BleRUBDCchat" target="_blank" rel="noopener"><span class="em">💬</span><h3>Чат</h3><p>Обсуждения и общение с сообществом</p><small>t.me/BleRUBDCchat</small></a>
 <a class="card lcard" href="https://t.me/forumBleRUBDC" target="_blank" rel="noopener"><span class="em">🧩</span><h3>Форум</h3><p>Вопросы, ответы и обмен знаниями</p><small>t.me/forumBleRUBDC</small></a>
-<a class="card lcard" href="https://www.youtube.com/@BleMessenger" target="_blank" rel="noopener"><span class="em">🎬</span><h3>YouTube</h3><p>Видео о BleMessenger</p><small>youtube.com/@BleMessenger</small></a>
+<a class="card lcard" href="https://www.youtube.com/@BleMessenger" target="_blank" rel="noopener"><span class="em">🎬</span><h3>YouTube</h3><p>Видео о BleTalk</p><small>youtube.com/@BleTalk</small></a>
 <a class="card lcard" href="https://www.tiktok.com/@blerubdc" target="_blank" rel="noopener"><span class="em">🎵</span><h3>TikTok</h3><p>Короткие видео о проекте</p><small>tiktok.com/@blerubdc</small></a>
 <a class="card lcard" href="#donate" data-go="donate"><span class="em">💜</span><h3>Поддержать</h3><p>Сбор на новый сервер</p><small>DonationAlerts</small></a>
 </div>
@@ -524,17 +1034,21 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 
 <section class="page" id="new">
 <h1>Новинки</h1>
-<p>Свежие обновления BleMessenger в одном месте.</p>
+<p>Что появилось в BleTalk 19 — свежие обновления в одном месте.</p>
 <div class="feat">
-<div class="card fcard" style="--c:#d046c0"><span class="big">🎵</span><span class="chip">Новинка</span><h2>BleMusic</h2><p>Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.</p></div>
-<div class="card fcard" style="--c:#f5b01a"><span class="big">🎁</span><span class="chip">Новинка</span><h2>NFT-подарки</h2><p>Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.</p></div>
+<div class="card fcard" style="--c:#2fbf71"><span class="big">🔒</span><span class="chip">Новинка</span><h2>Секретные чаты</h2><p>Сквозное шифрование: читать переписку можете только вы и собеседник. Таймер самоуничтожения и сверка ключа.</p></div>
+<div class="card fcard" style="--c:#3390ec"><span class="big">🤖</span><span class="chip">Новинка</span><h2>Боты</h2><p>Официальный BleBot и конструктор ботов без программирования: команды, кнопки и каталог.</p></div>
+<div class="card fcard" style="--c:#7b6cff"><span class="big">🫧</span><span class="chip">Новинка</span><h2>Жидкое стекло</h2><p>Новые эффекты оформления: матовое и жидкое стекло с бликами, тенями и отражениями.</p></div>
+<div class="card fcard" style="--c:#f5b01a"><span class="big">🎁</span><span class="chip">Новинка</span><h2>NFT-подарки и MCBANK</h2><p>Дарите подарки, улучшайте их до NFT, крутите боксы и переводите MessCoins друзьям.</p></div>
+<div class="card fcard" style="--c:#e65fb0"><span class="big">✨</span><span class="chip">Новинка</span><h2>Новая регистрация</h2><p>Красивый мастер с анимациями: имя, стиль профиля, @username и код восстановления.</p></div>
+<div class="card fcard" style="--c:#28c9b7"><span class="big">🌍</span><span class="chip">Новинка</span><h2>5 языков</h2><p>Русский, English, українська, беларуская и қазақша — прямо в настройках.</p></div>
 </div>
 <div class="btns"><a class="btn pri" href="https://t.me/BleRUBDC" target="_blank" rel="noopener">Новости в Telegram</a><button class="btn" data-go="reviews">Предложить идею</button></div>
 </section>
 
 <section class="page" id="beta">
 <h1>Бета-тест и известные особенности</h1>
-<p>BleMessenger сейчас в бета-тесте: мы ещё дорабатываем мессенджер, поэтому что-то может работать не идеально. Спасибо, что тестируете его вместе с нами.</p>
+<p>BleTalk сейчас в бета-тесте: мы ещё дорабатываем мессенджер, поэтому что-то может работать не идеально. Спасибо, что тестируете его вместе с нами.</p>
 <div class="note"><span class="em">📦</span><div><span class="chip">Лимит сервера</span><h3>Пропали все медиа</h3><p>Если у вас пропали все медиа, значит закончился дневной лимит сервера. Сообщения при этом продолжают работать.</p><p>Медиа работают всегда. Нужно просто дождаться нового дня, когда лимит обнулится.</p></div></div>
 <div class="grid">
 <div class="card"><span class="em">🧪</span><h3>Что такое бета-тест</h3><p>Это пробная версия: мы проверяем мессенджер вместе с вами, поэтому возможны ошибки.</p></div>
@@ -548,7 +1062,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 
 <section class="page" id="reviews">
 <h1>Отзывы и предложения</h1>
-<p>Расскажите, как вам BleMessenger, и подскажите, что в нём улучшить.</p>
+<p>Расскажите, как вам BleTalk, и подскажите, что в нём улучшить.</p>
 <div class="two">
 <div class="card form"><h3>Оставить отзыв</h3>
 <input class="fld" id="rname" maxlength="30" placeholder="Ваше имя (можно пропустить)" aria-label="Ваше имя">
@@ -557,7 +1071,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <button class="btn pri" id="rsend">Отправить отзыв</button></div>
 <div class="card form"><h3>Предложить идею</h3>
 <p>Напишите, какой функции не хватает в мессенджере.</p>
-<textarea class="fld" id="itext" maxlength="600" placeholder="Хочу, чтобы в BleMessenger появилось…" aria-label="Ваша идея"></textarea>
+<textarea class="fld" id="itext" maxlength="600" placeholder="Хочу, чтобы в BleTalk появилось…" aria-label="Ваша идея"></textarea>
 <button class="btn pri" id="isend">Отправить идею</button></div>
 </div>
 <h2 style="margin-top:44px">Что пишут пользователи</h2>
@@ -567,8 +1081,8 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 
 <section class="page" id="team">
 <h1>Создатели и помощь в создании</h1>
-<p>BleMessenger появился благодаря людям, которые вложили в него время и идеи.</p>
-<div class="card lead"><div class="ring"><div>B</div></div><div><span class="crown">👑 Главный создатель</span><h2 style="margin:0 0 .3em">BlekMist</h2><p style="margin:0">Главный создатель BleMessenger — ведёт проект и развивает его вместе с командой.</p><div class="btns" style="margin-top:14px"><a class="btn" href="https://t.me/BlekMist" target="_blank" rel="noopener">Написать @BlekMist</a></div></div></div>
+<p>BleTalk появился благодаря людям, которые вложили в него время и идеи.</p>
+<div class="card lead"><div class="ring"><div>B</div></div><div><span class="crown">👑 Главный создатель</span><h2 style="margin:0 0 .3em">BlekMist</h2><p style="margin:0">Главный создатель BleTalk — ведёт проект и развивает его вместе с командой.</p><div class="btns" style="margin-top:14px"><a class="btn" href="https://t.me/BlekMist" target="_blank" rel="noopener">Написать @BlekMist</a></div></div></div>
 <h2 style="margin-top:36px">Помощь в создании</h2>
 <div class="team">
 <div class="card pers"><div class="av">S</div><div><h3>Studio</h3><p>Помощь в создании мессенджера</p></div></div>
@@ -586,7 +1100,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 </section>
 <section class="page" id="donate">
 <h1>Поддержать проект</h1>
-<p>Мы собираем средства на новый сервер для BleMessenger. Любая сумма поможет проекту расти.</p>
+<p>Мы собираем средства на новый сервер для BleTalk. Любая сумма поможет проекту расти.</p>
 <div class="two">
 <div class="card form"><h3>Сбор на сервер</h3>
 <div class="gframe"><iframe src="https://www.donationalerts.com/widget/goal/10037668?token=wYhWNQP1nX0Brw9J1Tho" title="Шкала сбора на сервер" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
@@ -597,7 +1111,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <li><b>Откройте страницу доната.</b> Нажмите «Поддержать на DonationAlerts».</li>
 <li><b>Выберите сумму.</b> Укажите, сколько хотите отправить.</li>
 <li><b>Описание не обязательно.</b> Можно оставить пустым или написать пару слов.</li>
-<li><b>Выберите сбор.</b> В списке сборов отметьте «На сервер BleMessenger».</li>
+<li><b>Выберите сбор.</b> В списке сборов отметьте «На сервер BleTalk».</li>
 <li><b>Завершите платёж.</b> Следуйте подсказкам на странице DonationAlerts.</li>
 </ol>
 <p style="margin-top:18px">Спасибо за поддержку!</p></div>
@@ -606,7 +1120,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 
 <section class="page" id="thanks">
 <h1>Благодарность</h1>
-<p>Спасибо всем, кто принял участие в бета-тесте BleMessenger. Вы помогли сделать мессенджер лучше.</p>
+<p>Спасибо всем, кто принял участие в бета-тесте BleTalk. Вы помогли сделать мессенджер лучше.</p>
 <div class="tcount"><b id="tc">0</b><span>участников бета-теста</span></div>
 <div class="team" id="tgrid"></div>
 <p style="margin-top:30px">Хотите помочь проекту? <a href="#download" data-go="download" style="color:var(--a);font-weight:700">Скачайте бета-версию</a> и расскажите, что можно улучшить.</p>
@@ -621,7 +1135,7 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 <a class="btn" href="https://www.youtube.com/@BleMessenger" target="_blank" rel="noopener">YouTube</a>
 <a class="btn" href="https://www.tiktok.com/@blerubdc" target="_blank" rel="noopener">TikTok</a>
 </div>
-<p style="margin:18px auto 0">© 2026 BleMessenger. Сделано BlekMist, Studio и Suntsov_gera.</p>
+<p style="margin:18px auto 0">© 2026 BleTalk. Сделано BlekMist, Studio и Suntsov_gera.</p>
 <p style="margin:0 auto 10px;font-weight:700">🎄 С наступающим Новым годом!</p>
 <p style="margin:14px auto 0">Сотрудничество и вопросы: <a href="https://t.me/BlekMist" target="_blank" rel="noopener" style="color:var(--a);font-weight:700">@BlekMist</a></p>
 <p style="margin:6px auto 0;font-size:.8rem">Версия сайта 3.0</p>
@@ -632,10 +1146,14 @@ html.locked main,html.locked footer,html.locked header,html.locked .ann,html.loc
 
 <script>
 // Вставьте сюда прямые ссылки на файлы — кнопки скачивания заработают сами.
+// ===== ССЫЛКИ НА УСТАНОВЩИКИ BleTalk 19.2 =====
+// Загрузите файлы (например, в Dropbox или GitHub Releases) и вставьте прямые ссылки. Пустая ссылка — кнопка покажет «Скоро».
+// Dropbox: в конце ссылки замените dl=0 на dl=1, чтобы файл скачивался сразу.
 var LINKS={
-windows:"https://www.dropbox.com/scl/fi/fea4zp4ij19dblwwo3lm0/BleMessenger-Setup-0.20.0.exe?rlkey=7ulyt3ceyku8wl58ubghtmlf2&st=af6gwbip&dl=1",
-linux:"",
-apk:"https://www.dropbox.com/scl/fi/x5x5oajijh97qvnsr7zmy/app-release-2.apk?rlkey=20tvibqpzgp58jozxqtmwirbv&st=7iphvcmf&dl=1"};
+windows:"", // BleTalk-Setup-19.2.0.exe
+linux:"",   // BleTalk-19.2.0.AppImage
+apk:""      // BleTalk-19.2.0.apk
+};
 // Адрес базы Firebase Realtime Database для счётчика, отзывов и идей, например "https://имя-проекта-default-rtdb.firebaseio.com"
 var BACKEND={dbUrl:"https://blemessengerdownload-default-rtdb.firebaseio.com"};
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -679,7 +1197,7 @@ var rc=$('[data-os="'+os+'"]');
 if(rc){rc.classList.add("rec");var tg=document.createElement("span");tg.className="tag";tg.textContent="Для вашего устройства";rc.appendChild(tg);$$("#p-"+os).length&&$('[data-t="'+os+'"]').click()}
 
 // живой чат на главной
-var script=[["i","Привет! Уже поставил BleMessenger?"],["o","Да, скачал за минуту 🚀"],["i","И как тебе?"],["o","Быстро, красиво, тёмная тема — огонь"]];
+var script=[["i","Привет! Уже поставил BleTalk?"],["o","Да, скачал за минуту 🚀"],["i","И как тебе?"],["o","Быстро, красиво, тёмная тема — огонь"]];
 var timers=[];
 function runChat(){
   var c=$("#chat");timers.forEach(clearTimeout);timers=[];c.innerHTML="";
@@ -750,22 +1268,37 @@ $("#isend").addEventListener("click",function(){
 $("#isend").addEventListener("sent",function(){$("#itext").value=""});
 $$("[data-dl]").forEach(function(b){if(!LINKS[b.dataset.dl]){b.textContent="Скоро"}});
 var lang='ru',EN={
+"Что появилось в BleTalk 19 — свежие обновления в одном месте.":"What's new in BleTalk 19 — the latest updates in one place.",
+"Установщик BleTalk для Windows 10 и 11, версия 19.2":"BleTalk installer for Windows 10 and 11, version 19.2",
+"AppImage для популярных дистрибутивов":"AppImage for popular distributions",
+"Секретные чаты":"Secret chats",
+"Сквозное шифрование: читать переписку можете только вы и собеседник. Таймер самоуничтожения и сверка ключа.":"End-to-end encryption: only you and your contact can read the chat. Self-destruct timer and key check.",
+"Боты":"Bots",
+"Официальный BleBot и конструктор ботов без программирования: команды, кнопки и каталог.":"The official BleBot and a no-code bot builder: commands, buttons and a catalog.",
+"Жидкое стекло":"Liquid glass",
+"Новые эффекты оформления: матовое и жидкое стекло с бликами, тенями и отражениями.":"New looks: frosted and liquid glass with highlights, shadows and reflections.",
+"NFT-подарки и MCBANK":"NFT gifts and MCBANK",
+"Дарите подарки, улучшайте их до NFT, крутите боксы и переводите MessCoins друзьям.":"Send gifts, upgrade them to NFT, open boxes and transfer MessCoins to friends.",
+"Новая регистрация":"New sign-up",
+"Красивый мастер с анимациями: имя, стиль профиля, @username и код восстановления.":"A beautiful animated wizard: name, profile style, @username and recovery code.",
+"5 языков":"5 languages",
+"Русский, English, українська, беларуская и қазақша — прямо в настройках.":"Russian, English, Ukrainian, Belarusian and Kazakh — right in the settings.",
 'Главная':'Home','Скачать мессенджер':'Download the messenger','Инструкция':'Guide','Требования':'Requirements','Вопросы':'FAQ','Отзывы':'Reviews','Создатели':'Creators',
 'Общайтесь легко, быстро и по-своему':'Chat easily, fast and your way',
-'BleMessenger — мессенджер, который мы делаем сами и развиваем вместе с вами. Скачайте его на Windows, Linux или Android за пару минут.':'BleMessenger is a messenger we build ourselves and grow together with you. Download it for Windows, Linux or Android in a couple of minutes.',
-'Наш Telegram-канал':'Our Telegram channel','Привет! Уже поставил BleMessenger?':'Hi! Did you install BleMessenger yet?','Да, скачал за минуту 🚀':'Yes, downloaded it in a minute 🚀','И как тебе?':'How do you like it?','Быстро, красиво, тёмная тема — огонь':'Fast, pretty, dark theme is fire',
+'BleTalk — мессенджер, который мы делаем сами и развиваем вместе с вами. Скачайте его на Windows, Linux или Android за пару минут.':'BleTalk is a messenger we build ourselves and grow together with you. Download it for Windows, Linux or Android in a couple of minutes.',
+'Наш Telegram-канал':'Our Telegram channel','Привет! Уже поставил BleTalk?':'Hi! Did you install BleTalk yet?','Да, скачал за минуту 🚀':'Yes, downloaded it in a minute 🚀','И как тебе?':'How do you like it?','Быстро, красиво, тёмная тема — огонь':'Fast, pretty, dark theme is fire',
 'Быстрый':'Fast','Сообщения приходят мгновенно, а приложение запускается без ожидания.':'Messages arrive instantly and the app starts without waiting.','Везде с вами':'Everywhere with you','Версии для Windows, Linux и Android — переписка всегда под рукой.':'Versions for Windows, Linux and Android keep your chats at hand.','Приятный на вид':'Nice to look at','Светлая и тёмная темы, плавные анимации и ничего лишнего.':'Light and dark themes, smooth animations and nothing extra.','Растёт вместе с вами':'Grows with you','Новости и обновления выходят в Telegram и на YouTube — предлагайте идеи.':'News and updates come out on Telegram and YouTube. Share your ideas.',
-'Выберите свою систему. Мы подсветили ту, что подходит вашему устройству.':'Choose your system. We highlighted the one that fits your device.','Всего скачиваний:':'Total downloads:','Установщик для Windows 10 и 11, версия 0.20.0':'Installer for Windows 10 and 11, version 0.20.0','Сборка для популярных дистрибутивов':'Build for popular distributions','APK-файл для телефона и планшета':'APK file for phone and tablet','Скачать для Windows':'Download for Windows','Скачать для Linux':'Download for Linux','Скачать APK':'Download APK','Скоро':'Soon','Для вашего устройства':'For your device','Не знаете, что делать после скачивания?':'Not sure what to do after downloading?','Откройте инструкцию':'Open the guide',
-'Как скачать и установить':'How to download and install','Выберите свою систему — шаги покажутся ниже.':'Choose your system and the steps will appear below.','Скачайте файл.':'Download the file.','На вкладке «Скачать мессенджер» нажмите «Скачать для Windows».':'On the “Download the messenger” tab, click “Download for Windows”.','Запустите установщик.':'Run the installer.','Откройте файл из папки «Загрузки». Если Windows покажет предупреждение, нажмите «Подробнее» и «Выполнить в любом случае».':'Open the file from your Downloads folder. If Windows shows a warning, click “More info” and “Run anyway”.','Следуйте подсказкам.':'Follow the prompts.','Выберите папку установки и дождитесь завершения.':'Choose an install folder and wait until it finishes.','Войдите в BleMessenger.':'Sign in to BleMessenger.','Ярлык появится на рабочем столе.':'A shortcut will appear on your desktop.','Скачайте файл':'Download the file','кнопкой «Скачать для Linux» и откройте терминал в папке с ним.':'with the “Download for Linux” button and open a terminal in its folder.','Разрешите запуск файла.':'Allow the file to run.','Имя файла может отличаться, подставьте своё.':'The file name may differ, use your own.','Запустите мессенджер.':'Start the messenger.','Копировать':'Copy','Скачайте APK':'Download the APK','кнопкой «Скачать APK» прямо с телефона.':'with the “Download APK” button right from your phone.','Разрешите установку.':'Allow installation.','В настройках включите «Установка из неизвестных источников» для вашего браузера.':'In settings, enable “Install unknown apps” for your browser.','Откройте файл.':'Open the file.','Нажмите на скачанный APK в уведомлении или в папке «Загрузки» и выберите «Установить».':'Tap the downloaded APK in the notification or the Downloads folder and choose “Install”.','Готово.':'Done.','Запустите BleMessenger с главного экрана.':'Launch BleMessenger from your home screen.','Остались вопросы? Загляните в':'Still have questions? Take a look at the','раздел «Вопросы и ответы»':'“Questions and answers” section',
-'Системные требования':'System requirements','Что нужно, чтобы BleMessenger работал стабильно на вашем устройстве.':'What you need for BleMessenger to run smoothly on your device.','Система':'System','Память':'Memory','Место':'Storage','Сеть':'Network','Windows 10 или новее':'Windows 10 or newer','Linux, 64-бит':'Linux, 64-bit','Android 8.0 или новее':'Android 8.0 or newer','от 4 ГБ':'from 4 GB','от 2 ГБ':'from 2 GB','около 300 МБ':'about 300 MB','около 150 МБ':'about 150 MB','Нужен интернет':'Internet required','Значения примерные. Если мессенджер не запускается на вашем устройстве, напишите нам в Telegram.':'Values are approximate. If the messenger does not run on your device, write to us on Telegram.',
+'Выберите свою систему. Мы подсветили ту, что подходит вашему устройству.':'Choose your system. We highlighted the one that fits your device.','Всего скачиваний:':'Total downloads:','Установщик BleTalk для Windows 10 и 11, версия 19.2':'Installer for Windows 10 and 11, version 19.2','AppImage для популярных дистрибутивов':'AppImage for popular distributions','APK-файл для телефона и планшета':'APK file for phone and tablet','Скачать для Windows':'Download for Windows','Скачать для Linux':'Download for Linux','Скачать APK':'Download APK','Скоро':'Soon','Для вашего устройства':'For your device','Не знаете, что делать после скачивания?':'Not sure what to do after downloading?','Откройте инструкцию':'Open the guide',
+'Как скачать и установить':'How to download and install','Выберите свою систему — шаги покажутся ниже.':'Choose your system and the steps will appear below.','Скачайте файл.':'Download the file.','На вкладке «Скачать мессенджер» нажмите «Скачать для Windows».':'On the “Download the messenger” tab, click “Download for Windows”.','Запустите установщик.':'Run the installer.','Откройте файл из папки «Загрузки». Если Windows покажет предупреждение, нажмите «Подробнее» и «Выполнить в любом случае».':'Open the file from your Downloads folder. If Windows shows a warning, click “More info” and “Run anyway”.','Следуйте подсказкам.':'Follow the prompts.','Выберите папку установки и дождитесь завершения.':'Choose an install folder and wait until it finishes.','Войдите в BleTalk.':'Sign in to BleTalk.','Ярлык появится на рабочем столе.':'A shortcut will appear on your desktop.','Скачайте файл':'Download the file','кнопкой «Скачать для Linux» и откройте терминал в папке с ним.':'with the “Download for Linux” button and open a terminal in its folder.','Разрешите запуск файла.':'Allow the file to run.','Имя файла может отличаться, подставьте своё.':'The file name may differ, use your own.','Запустите мессенджер.':'Start the messenger.','Копировать':'Copy','Скачайте APK':'Download the APK','кнопкой «Скачать APK» прямо с телефона.':'with the “Download APK” button right from your phone.','Разрешите установку.':'Allow installation.','В настройках включите «Установка из неизвестных источников» для вашего браузера.':'In settings, enable “Install unknown apps” for your browser.','Откройте файл.':'Open the file.','Нажмите на скачанный APK в уведомлении или в папке «Загрузки» и выберите «Установить».':'Tap the downloaded APK in the notification or the Downloads folder and choose “Install”.','Готово.':'Done.','Запустите BleTalk с главного экрана.':'Launch BleTalk from your home screen.','Остались вопросы? Загляните в':'Still have questions? Take a look at the','раздел «Вопросы и ответы»':'“Questions and answers” section',
+'Системные требования':'System requirements','Что нужно, чтобы BleTalk работал стабильно на вашем устройстве.':'What you need for BleTalk to run smoothly on your device.','Система':'System','Память':'Memory','Место':'Storage','Сеть':'Network','Windows 10 или новее':'Windows 10 or newer','Linux, 64-бит':'Linux, 64-bit','Android 8.0 или новее':'Android 8.0 or newer','от 4 ГБ':'from 4 GB','от 2 ГБ':'from 2 GB','около 300 МБ':'about 300 MB','около 150 МБ':'about 150 MB','Нужен интернет':'Internet required','Значения примерные. Если мессенджер не запускается на вашем устройстве, напишите нам в Telegram.':'Values are approximate. If the messenger does not run on your device, write to us on Telegram.',
 'Вопросы и ответы':'Questions and answers','Поиск по вопросам':'Search questions','Ничего не найдено':'Nothing found','Почему система предупреждает при установке?':'Why does the system show a warning during installation?','Приложение распространяется напрямую, а не через магазин, поэтому система просит подтвердить установку. Скачивайте файлы только с этого сайта и из нашего Telegram-канала.':'The app is distributed directly rather than through a store, so the system asks you to confirm the installation. Download files only from this site and our Telegram channel.','Как обновить мессенджер?':'How do I update the messenger?','Скачайте новую версию на странице загрузки и установите поверх старой. О новых версиях мы пишем в Telegram.':'Download the new version on the download page and install it over the old one. We announce new versions on Telegram.','Файл не скачивается. Что делать?':'The file won’t download. What should I do?','Попробуйте другой браузер или повторите позже. Если не помогает, напишите нам в Telegram.':'Try another browser or try again later. If that doesn’t help, write to us on Telegram.','Когда выйдет версия для Linux?':'When will the Linux version be out?','Она скоро появится. Новости публикуем в Telegram-канале.':'It will appear soon. We post news in the Telegram channel.','Куда сообщить об ошибке или предложить идею?':'Where can I report a bug or suggest an idea?','Напишите в наш Telegram-канал или отправьте идею на вкладке «Отзывы».':'Write to our Telegram channel or send an idea on the “Reviews” tab.','Как узнавать о новых версиях?':'How do I follow new versions?','Подпишитесь на наш Telegram-канал и YouTube.':'Subscribe to our Telegram channel and YouTube.',
-'Отзывы и предложения':'Reviews and suggestions','Расскажите, как вам BleMessenger, и подскажите, что в нём улучшить.':'Tell us what you think of BleMessenger and what to improve.','Оставить отзыв':'Leave a review','Предложить идею':'Suggest an idea','Напишите, какой функции не хватает в мессенджере.':'Tell us which feature the messenger is missing.','Отправить отзыв':'Send review','Отправить идею':'Send idea','Что пишут пользователи':'What users write','Ваше имя (можно пропустить)':'Your name (optional)','Что понравилось, а что нет?':'What did you like and what not?','Хочу, чтобы в BleMessenger появилось…':'I want BleMessenger to have…','Ваше имя':'Your name','Текст отзыва':'Review text','Ваша идея':'Your idea','Оценка':'Rating','Разделы':'Sections','Сменить тему':'Toggle theme','Открыть меню':'Open menu','Язык':'Language','Поделиться сайтом':'Share the site','Скачайте мессенджер BleMessenger':'Get the BleMessenger messenger',
+'Отзывы и предложения':'Reviews and suggestions','Расскажите, как вам BleTalk, и подскажите, что в нём улучшить.':'Tell us what you think of BleTalk and what to improve.','Оставить отзыв':'Leave a review','Предложить идею':'Suggest an idea','Напишите, какой функции не хватает в мессенджере.':'Tell us which feature the messenger is missing.','Отправить отзыв':'Send review','Отправить идею':'Send idea','Что пишут пользователи':'What users write','Ваше имя (можно пропустить)':'Your name (optional)','Что понравилось, а что нет?':'What did you like and what not?','Хочу, чтобы в BleTalk появилось…':'I want BleTalk to have…','Ваше имя':'Your name','Текст отзыва':'Review text','Ваша идея':'Your idea','Оценка':'Rating','Разделы':'Sections','Сменить тему':'Toggle theme','Открыть меню':'Open menu','Язык':'Language','Поделиться сайтом':'Share the site','Скачайте мессенджер BleTalk':'Get the BleTalk messenger',
 'Отзывы появятся здесь, когда сайт будет подключён к базе данных.':'Reviews will appear here once the site is connected to the database.','Пока нет отзывов. Станьте первым!':'No reviews yet. Be the first!','Не удалось загрузить отзывы. Попробуйте позже.':'Could not load reviews. Try again later.','Аноним':'Anonymous','Выберите оценку':'Choose a rating','Напишите хотя бы пару слов':'Write at least a few words','Спасибо за отзыв!':'Thanks for your review!','Опишите идею хотя бы парой слов':'Describe your idea in a few words','Спасибо! Идея отправлена':'Thanks! Idea sent','Не удалось отправить. Попробуйте позже':'Could not send. Try again later','Отправка пока не подключена':'Sending is not connected yet','Скопировано':'Copied','Не удалось скопировать':'Could not copy','Ссылка скопирована':'Link copied','Версия для Linux скоро появится. Следите за новостями в Telegram':'The Linux version is coming soon. Follow the news on Telegram','Файл скоро появится. Следите за новостями в Telegram':'The file is coming soon. Follow the news on Telegram',
-'Создатели и помощь в создании':'Creators and contributors','BleMessenger появился благодаря людям, которые вложили в него время и идеи.':'BleMessenger exists thanks to people who put their time and ideas into it.','👑 Главный создатель':'👑 Lead creator','Главный создатель BleMessenger — ведёт проект и развивает его вместе с командой.':'Lead creator of BleMessenger. Runs the project and grows it together with the team.','Помощь в создании':'Contributors','Помощь в создании мессенджера':'Helped build the messenger','Следите за проектом':'Follow the project','Новые версии, планы и закулисье — в наших соцсетях.':'New versions, plans and behind the scenes on our social networks.','TikTok — скоро':'TikTok coming soon','© 2026 BleMessenger. Сделано BlekMist, Studio и Suntsov_gera.':'© 2026 BleMessenger. Made by BlekMist, Studio and Suntsov_gera.',
-'Новинки: BleMusic и NFT-подарки':'New: BleMusic and NFT gifts','Новинки':'New','Новинка':'New','NFT-подарки':'NFT gifts','Свежие обновления BleMessenger в одном месте.':'Fresh BleMessenger updates in one place.','Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are releasing BleMusic. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are launching NFT gifts. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Новости в Telegram':'News on Telegram','Сообщество':'Community','Наши каналы, чат и форум: общайтесь, задавайте вопросы и следите за новостями.':'Our channel, chat and forum: talk, ask questions and follow the news.','Telegram-канал':'Telegram channel','Главные новости и обновления':'Main news and updates','Чат':'Chat','Обсуждения и общение с сообществом':'Discussions and community chat','Форум':'Forum','Вопросы, ответы и обмен знаниями':'Questions, answers and knowledge sharing','Видео о BleMessenger':'Videos about BleMessenger','Короткие видео о проекте':'Short videos about the project','Сотрудничество и вопросы':'Partnerships and questions','Партнёрства, запросы и креативные предложения: пишите @BlekMist.':'Partnerships, requests and creative ideas: write to @BlekMist.','Написать @BlekMist':'Message @BlekMist','🎄 До Нового года':'🎄 Until the New Year','Снег':'Snow','🎄 С наступающим Новым годом! Смотрите новинки':'🎄 Happy holidays! See what’s new','🎄 С наступающим Новым годом!':'🎄 Happy holidays!','Сотрудничество и вопросы:':'Partnerships and questions:','Версия сайта 3.0':'Site version 3.0','Открыть Web-версию':'Open the Web version','Откройте мессенджер в браузере, без установки':'Open the messenger in your browser, no installation','Можно ли пользоваться без установки?':'Can I use it without installing?','Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.':'Yes. Open the Web version on the download page and use the messenger right in your browser.',
-'Бета-тест':'Beta test','Бета-тест и известные особенности':'Beta test and known issues','BleMessenger сейчас в бета-тесте: мы ещё дорабатываем мессенджер, поэтому что-то может работать не идеально. Спасибо, что тестируете его вместе с нами.':'BleMessenger is in beta testing: we are still polishing the messenger, so something may not work perfectly. Thank you for testing it with us.','Лимит сервера':'Server limit','Пропали все медиа':'All media disappeared','Если у вас пропали все медиа, значит закончился дневной лимит сервера. Сообщения при этом продолжают работать.':'If all your media disappeared, the daily server limit has run out. Messages keep working in the meantime.','Медиа работают всегда. Нужно просто дождаться нового дня, когда лимит обнулится.':'Media always works. Just wait for the new day when the limit resets.','Пропали все медиа?':'All media gone?','Это дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день.':'This is the daily server limit. Messages keep working and media returns on the new day.','Подробнее':'Learn more','Что такое бета-тест':'What is a beta test','Это пробная версия: мы проверяем мессенджер вместе с вами, поэтому возможны ошибки.':'This is a trial version: we test the messenger together with you, so bugs are possible.','Чем можно помочь':'How you can help','Пользуйтесь мессенджером и сообщайте о проблемах через форму ниже или на вкладке «Отзывы».':'Use the messenger and report problems with the form below or on the “Reviews” tab.','Что дальше':'What next','Исправления и новые функции выходят в обновлениях. Новости мы публикуем в Telegram-канале.':'Fixes and new features come in updates. We post news in the Telegram channel.','Нашли ошибку?':'Found a bug?','Опишите, что произошло, и на каком устройстве. Это поможет нам исправить быстрее.':'Describe what happened and on which device. It helps us fix it faster.','Устройство (например, Windows 11 или Android 14)':'Device (for example, Windows 11 or Android 14)','Что случилось?':'What happened?','Устройство':'Device','Описание ошибки':'Bug description','Отправить отчёт':'Send report','Спасибо! Отчёт отправлен':'Thanks! Report sent','Опишите проблему хотя бы парой слов':'Describe the problem in a few words','Идёт бета-тест BleMessenger.':'BleMessenger beta test is on.','Известные особенности':'Known issues','Закрыть':'Close','Наверх':'Back to top','Почему пропали все медиа?':'Why did all media disappear?','Скорее всего, закончился дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день, когда лимит обнулится. Подробности на вкладке «Бета-тест».':'Most likely the daily server limit has run out. Messages keep working and media returns on the new day when the limit resets. See the “Beta test” tab for details.',
-'Благодарность':'Thanks','Спасибо всем, кто принял участие в бета-тесте BleMessenger. Вы помогли сделать мессенджер лучше.':'Thank you to everyone who took part in the BleMessenger beta test. You helped make the messenger better.','участников бета-теста':'beta testers','Бета-тестер':'Beta tester','Хотите помочь проекту?':'Want to help the project?','Скачайте бета-версию':'Download the beta version','и расскажите, что можно улучшить.':'and tell us what to improve.',
-'Поддержать':'Support','Ещё ▾':'More ▾','Поддержать проект':'Support the project','Мы собираем средства на новый сервер для BleMessenger. Любая сумма поможет проекту расти.':'We are raising funds for a new BleMessenger server. Any amount helps the project grow.','Сбор на сервер':'Server fundraiser','Поддержать на DonationAlerts':'Support on DonationAlerts','Скопировать ссылку на донат':'Copy donation link','Если шкала не отображается,':'If the progress bar does not show,','откройте её в отдельной вкладке':'open it in a separate tab','Как отправить донат':'How to donate','Откройте страницу доната.':'Open the donation page.','Нажмите «Поддержать на DonationAlerts».':'Click “Support on DonationAlerts”.','Выберите сумму.':'Choose an amount.','Укажите, сколько хотите отправить.':'Enter how much you want to send.','Описание не обязательно.':'The description is optional.','Можно оставить пустым или написать пару слов.':'You can leave it empty or write a few words.','Выберите сбор.':'Choose the fundraiser.','В списке сборов отметьте «На сервер BleMessenger».':'In the list of fundraisers select “На сервер BleMessenger”.','Завершите платёж.':'Complete the payment.','Следуйте подсказкам на странице DonationAlerts.':'Follow the prompts on the DonationAlerts page.','Спасибо за поддержку!':'Thank you for your support!','Сбор на новый сервер':'Fundraiser for a new server','Помогите BleMessenger расти: любая сумма приближает нас к цели.':'Help BleMessenger grow: any amount brings us closer to the goal.',};
+'Создатели и помощь в создании':'Creators and contributors','BleTalk появился благодаря людям, которые вложили в него время и идеи.':'BleTalk exists thanks to people who put their time and ideas into it.','👑 Главный создатель':'👑 Lead creator','Главный создатель BleTalk — ведёт проект и развивает его вместе с командой.':'Lead creator of BleTalk. Runs the project and grows it together with the team.','Помощь в создании':'Contributors','Помощь в создании мессенджера':'Helped build the messenger','Следите за проектом':'Follow the project','Новые версии, планы и закулисье — в наших соцсетях.':'New versions, plans and behind the scenes on our social networks.','TikTok — скоро':'TikTok coming soon','© 2026 BleTalk. Сделано BlekMist, Studio и Suntsov_gera.':'© 2026 BleTalk. Made by BlekMist, Studio and Suntsov_gera.',
+'Новинки: BleMusic и NFT-подарки':'New: BleMusic and NFT gifts','Новинки':'New','Новинка':'New','NFT-подарки':'NFT gifts','Свежие обновления BleTalk в одном месте.':'Fresh BleTalk updates in one place.','Мы выпускаем BleMusic. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are releasing BleMusic. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Мы запускаем NFT-подарки. Подробное описание и инструкция скоро появятся здесь, а пока следите за новостями в Telegram.':'We are launching NFT gifts. A detailed description and guide will appear here soon; meanwhile follow the news on Telegram.','Новости в Telegram':'News on Telegram','Сообщество':'Community','Наши каналы, чат и форум: общайтесь, задавайте вопросы и следите за новостями.':'Our channel, chat and forum: talk, ask questions and follow the news.','Telegram-канал':'Telegram channel','Главные новости и обновления':'Main news and updates','Чат':'Chat','Обсуждения и общение с сообществом':'Discussions and community chat','Форум':'Forum','Вопросы, ответы и обмен знаниями':'Questions, answers and knowledge sharing','Видео о BleTalk':'Videos about BleTalk','Короткие видео о проекте':'Short videos about the project','Сотрудничество и вопросы':'Partnerships and questions','Партнёрства, запросы и креативные предложения: пишите @BlekMist.':'Partnerships, requests and creative ideas: write to @BlekMist.','Написать @BlekMist':'Message @BlekMist','🎄 До Нового года':'🎄 Until the New Year','Снег':'Snow','🎄 С наступающим Новым годом! Смотрите новинки':'🎄 Happy holidays! See what’s new','🎄 С наступающим Новым годом!':'🎄 Happy holidays!','Сотрудничество и вопросы:':'Partnerships and questions:','Версия сайта 3.0':'Site version 3.0','Открыть Web-версию':'Open the Web version','Откройте мессенджер в браузере, без установки':'Open the messenger in your browser, no installation','Можно ли пользоваться без установки?':'Can I use it without installing?','Да. Откройте Web-версию на странице загрузки и пользуйтесь мессенджером прямо в браузере.':'Yes. Open the Web version on the download page and use the messenger right in your browser.',
+'Бета-тест':'Beta test','Бета-тест и известные особенности':'Beta test and known issues','BleTalk сейчас в бета-тесте: мы ещё дорабатываем мессенджер, поэтому что-то может работать не идеально. Спасибо, что тестируете его вместе с нами.':'BleTalk is in beta testing: we are still polishing the messenger, so something may not work perfectly. Thank you for testing it with us.','Лимит сервера':'Server limit','Пропали все медиа':'All media disappeared','Если у вас пропали все медиа, значит закончился дневной лимит сервера. Сообщения при этом продолжают работать.':'If all your media disappeared, the daily server limit has run out. Messages keep working in the meantime.','Медиа работают всегда. Нужно просто дождаться нового дня, когда лимит обнулится.':'Media always works. Just wait for the new day when the limit resets.','Пропали все медиа?':'All media gone?','Это дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день.':'This is the daily server limit. Messages keep working and media returns on the new day.','Подробнее':'Learn more','Что такое бета-тест':'What is a beta test','Это пробная версия: мы проверяем мессенджер вместе с вами, поэтому возможны ошибки.':'This is a trial version: we test the messenger together with you, so bugs are possible.','Чем можно помочь':'How you can help','Пользуйтесь мессенджером и сообщайте о проблемах через форму ниже или на вкладке «Отзывы».':'Use the messenger and report problems with the form below or on the “Reviews” tab.','Что дальше':'What next','Исправления и новые функции выходят в обновлениях. Новости мы публикуем в Telegram-канале.':'Fixes and new features come in updates. We post news in the Telegram channel.','Нашли ошибку?':'Found a bug?','Опишите, что произошло, и на каком устройстве. Это поможет нам исправить быстрее.':'Describe what happened and on which device. It helps us fix it faster.','Устройство (например, Windows 11 или Android 14)':'Device (for example, Windows 11 or Android 14)','Что случилось?':'What happened?','Устройство':'Device','Описание ошибки':'Bug description','Отправить отчёт':'Send report','Спасибо! Отчёт отправлен':'Thanks! Report sent','Опишите проблему хотя бы парой слов':'Describe the problem in a few words','Идёт бета-тест BleTalk.':'BleTalk beta test is on.','Известные особенности':'Known issues','Закрыть':'Close','Наверх':'Back to top','Почему пропали все медиа?':'Why did all media disappear?','Скорее всего, закончился дневной лимит сервера. Сообщения продолжают работать, а медиа вернутся в новый день, когда лимит обнулится. Подробности на вкладке «Бета-тест».':'Most likely the daily server limit has run out. Messages keep working and media returns on the new day when the limit resets. See the “Beta test” tab for details.',
+'Благодарность':'Thanks','Спасибо всем, кто принял участие в бета-тесте BleTalk. Вы помогли сделать мессенджер лучше.':'Thank you to everyone who took part in the BleTalk beta test. You helped make the messenger better.','участников бета-теста':'beta testers','Бета-тестер':'Beta tester','Хотите помочь проекту?':'Want to help the project?','Скачайте бета-версию':'Download the beta version','и расскажите, что можно улучшить.':'and tell us what to improve.',
+'Поддержать':'Support','Ещё ▾':'More ▾','Поддержать проект':'Support the project','Мы собираем средства на новый сервер для BleTalk. Любая сумма поможет проекту расти.':'We are raising funds for a new BleTalk server. Any amount helps the project grow.','Сбор на сервер':'Server fundraiser','Поддержать на DonationAlerts':'Support on DonationAlerts','Скопировать ссылку на донат':'Copy donation link','Если шкала не отображается,':'If the progress bar does not show,','откройте её в отдельной вкладке':'open it in a separate tab','Как отправить донат':'How to donate','Откройте страницу доната.':'Open the donation page.','Нажмите «Поддержать на DonationAlerts».':'Click “Support on DonationAlerts”.','Выберите сумму.':'Choose an amount.','Укажите, сколько хотите отправить.':'Enter how much you want to send.','Описание не обязательно.':'The description is optional.','Можно оставить пустым или написать пару слов.':'You can leave it empty or write a few words.','Выберите сбор.':'Choose the fundraiser.','В списке сборов отметьте «На сервер BleTalk».':'In the list of fundraisers select “На сервер BleTalk”.','Завершите платёж.':'Complete the payment.','Следуйте подсказкам на странице DonationAlerts.':'Follow the prompts on the DonationAlerts page.','Спасибо за поддержку!':'Thank you for your support!','Сбор на новый сервер':'Fundraiser for a new server','Помогите BleTalk расти: любая сумма приближает нас к цели.':'Help BleTalk grow: any amount brings us closer to the goal.',};
 function T(s){return lang==='en'&&EN.hasOwnProperty(s)?EN[s]:s}
 function tr(s){var k=s.trim();if(!k)return null;
  if(EN.hasOwnProperty(k))return s.replace(k,EN[k]);
@@ -776,7 +1309,7 @@ function setNode(n){var base=n._o!==undefined?n._o:n.nodeValue;
  if(lang==='en'){var r=tr(base);if(r!==null){n._o=base;if(n.nodeValue!==r)n.nodeValue=r}}
  else if(n._o!==undefined){n.nodeValue=n._o;delete n._o}}
 function skipSet(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||(p.closest&&p.closest('h1')))return;setNode(n)}
-function setTitle(p){var h=$('#'+p+' h1');document.title=p==='home'?(lang==='en'?'BleMessenger — download the messenger':'BleMessenger — скачать мессенджер'):'BleMessenger — '+(h?h.textContent:'')}
+function setTitle(p){var h=$('#'+p+' h1');document.title=p==='home'?(lang==='en'?'BleTalk — download the messenger':'BleTalk — скачать мессенджер'):'BleTalk — '+(h?h.textContent:'')}
 function applyLang(l){
  lang=l;document.documentElement.lang=l;
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
@@ -799,7 +1332,7 @@ new MutationObserver(function(ms){
 }).observe(document.body,{childList:true,subtree:true,characterData:true});
 $('#lang').addEventListener('click',function(){var l=lang==='en'?'ru':'en';try{localStorage.setItem('ble-lang',l)}catch(e){}applyLang(l)});
 $('#share').addEventListener('click',function(){
- var url=location.href,data={title:'BleMessenger',text:T('Скачайте мессенджер BleMessenger'),url:url};
+ var url=location.href,data={title:'BleTalk',text:T('Скачайте мессенджер BleTalk'),url:url};
  function cp(){try{navigator.clipboard.writeText(url).then(function(){toast('Ссылка скопирована')},function(){toast('Не удалось скопировать')})}catch(e){toast('Не удалось скопировать')}}
  if(navigator.share){navigator.share(data).catch(function(e){if(e&&e.name!=='AbortError')cp()})}else cp();
 });
@@ -880,5 +1413,6 @@ loadCounts();
 go(location.hash.slice(1)||"home",false);
 try{if(localStorage.getItem('ble-lang')==='en')applyLang('en')}catch(e){}
 </script>
-</body>
-</html>
+
+
+</body></html>
